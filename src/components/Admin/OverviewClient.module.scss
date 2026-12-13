@@ -1,0 +1,466 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+@keyframes shimmer {
+  0% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.errorBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: $radius-md;
+  background: rgba(#ef4444, 0.12);
+  border: 1px solid rgba(#ef4444, 0.36);
+  color: #fca5a5;
+  font-size: 0.88rem;
+}
+
+.retryBtn {
+  padding: 0.4rem 0.85rem;
+  border-radius: $radius-sm;
+  border: 1px solid rgba(#ef4444, 0.45);
+  color: #fca5a5;
+  font-size: 0.8rem;
+  font-weight: 600;
+  @include focus-ring;
+
+  &:hover {
+    background: rgba(#ef4444, 0.18);
+  }
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+
+  @include respond-down($bp-xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include respond-down($bp-sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.statCard {
+  padding: 1.2rem 1.25rem;
+  border-radius: $radius-md;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+
+  &[data-accent='purple'] .statIcon {
+    background: rgba($accent-purple, 0.14);
+    color: $accent-purple;
+  }
+}
+
+.statTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.statLabel {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: $text-muted;
+}
+
+.statIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba($accent-teal, 0.14);
+  color: $accent-teal;
+}
+
+.statValue {
+  font-family: $font-display;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
+  color: $text-primary;
+}
+
+.skeletonNum {
+  height: 28px;
+  width: 48px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.card {
+  padding: 1.35rem;
+  border-radius: $radius-lg;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.eyebrow {
+  display: block;
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $accent-teal;
+  margin-bottom: 0.2rem;
+}
+
+.cardTitle {
+  font-family: $font-display;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.viewAllLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  color: $accent-teal;
+  @include focus-ring;
+  border-radius: 4px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.actionPrimary,
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1rem;
+  border-radius: $radius-sm;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
+  @include focus-ring;
+}
+
+.actionPrimary {
+  background: $accent-teal;
+  color: #071313;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.actionBtn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border-subtle;
+  color: $text-primary;
+
+  &:hover {
+    border-color: rgba($accent-teal, 0.42);
+    background: rgba($accent-teal, 0.08);
+  }
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+
+  @include respond-down($bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.skeletonRow {
+  height: 40px;
+  border-radius: $radius-sm;
+  background: rgba(255, 255, 255, 0.06);
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.emptyState {
+  padding: 2rem 1rem;
+  border-radius: $radius-md;
+  border: 1px dashed $border-subtle;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.emptyIcon {
+  color: $accent-purple;
+  opacity: 0.85;
+}
+
+.emptyTitle {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: $text-primary;
+}
+
+.emptySub {
+  font-size: 0.84rem;
+  color: $text-muted;
+  max-width: 36ch;
+}
+
+.emptyCta {
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: $radius-pill;
+  background: rgba($accent-teal, 0.14);
+  border: 1px solid rgba($accent-teal, 0.36);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: $accent-teal;
+  @include focus-ring;
+
+  &:hover {
+    background: rgba($accent-teal, 0.22);
+  }
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+
+  th {
+    text-align: left;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $text-muted;
+    padding: 0.55rem 0.6rem;
+    border-bottom: 1px solid $border-subtle;
+  }
+
+  td {
+    padding: 0.72rem 0.6rem;
+    border-bottom: 1px solid rgba(242, 242, 245, 0.05);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.primaryCell {
+  font-weight: 500;
+  color: $text-primary;
+  max-width: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mutedCell {
+  color: $text-muted;
+  white-space: nowrap;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: $radius-pill;
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  text-transform: capitalize;
+}
+
+.pillTeal {
+  background: rgba($accent-teal, 0.14);
+  color: $accent-teal;
+}
+
+.pillPurple {
+  background: rgba($accent-purple, 0.16);
+  color: $accent-purple;
+}
+
+.pillMuted {
+  background: rgba(255, 255, 255, 0.08);
+  color: $text-muted;
+}
+
+// System Status
+.spinIcon {
+  animation: spin 0.9s linear infinite;
+}
+
+.refreshBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: $radius-pill;
+  border: 1px solid rgba($accent-teal, 0.36);
+  background: rgba($accent-teal, 0.1);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: $accent-teal;
+  @include focus-ring;
+
+  &:hover:not(:disabled) {
+    background: rgba($accent-teal, 0.2);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.statusGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+
+  @include respond-down($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.serviceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1.1rem;
+  border-radius: $radius-md;
+  background: rgba(11, 11, 15, 0.72);
+  border: 1px solid $border-subtle;
+}
+
+.serviceInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.serviceIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba($accent-purple, 0.14);
+  color: $accent-purple;
+  flex-shrink: 0;
+}
+
+.serviceName {
+  font-family: $font-display;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: $text-primary;
+  margin-bottom: 0.2rem;
+}
+
+.serviceMsg {
+  font-size: 0.82rem;
+  color: $text-muted;
+}
+
+.missingVars {
+  margin-top: 0.3rem;
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  color: #fca5a5;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: $radius-pill;
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.badgePending {
+  background: rgba(255, 255, 255, 0.06);
+  color: $text-muted;
+}
+
+.badgeOk {
+  background: rgba($accent-teal, 0.14);
+  border: 1px solid rgba($accent-teal, 0.4);
+  color: $accent-teal;
+}
+
+.badgeFail {
+  background: rgba(#ef4444, 0.14);
+  border: 1px solid rgba(#ef4444, 0.4);
+  color: #fca5a5;
+}

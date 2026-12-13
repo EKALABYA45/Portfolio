@@ -4,7 +4,10 @@ import Navbar from '@/components/Navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
 import ProjectCard from '@/components/Projects/ProjectCard';
 import { portfolioData } from '@/data/portfolio';
+import { getPublicProjects } from '@/lib/projectsRepository';
 import styles from './page.module.scss';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: `Work & Projects — ${portfolioData.personal.name}`,
@@ -12,11 +15,8 @@ export const metadata = {
     'Complete archive of featured full-stack platforms, academic portals, and web projects built by Ekalabya Meher.',
 };
 
-export default function WorkPage() {
-  const allProjects = [
-    ...portfolioData.featuredProjects,
-    ...portfolioData.moreProjects,
-  ];
+export default async function WorkPage() {
+  const { allProjects, error } = await getPublicProjects();
 
   return (
     <>
@@ -34,21 +34,30 @@ export default function WorkPage() {
             <p className={styles.subtitle}>
               Full-stack applications, department portals, business websites, and interactive frontend utilities.
             </p>
+            {error && (
+              <p className={styles.dbNotice} role="status">
+                Showing cached portfolio entries while database connection recovers.
+              </p>
+            )}
           </header>
 
-          <div className={styles.grid}>
-            {allProjects.map((project, idx) => (
-              <ProjectCard
-                key={project.id || project.slug}
-                project={project}
-                indexLabel={
-                  project.featured
-                    ? `0${idx + 1} / Featured`
-                    : `0${idx + 1} / Project`
-                }
-              />
-            ))}
-          </div>
+          {allProjects.length === 0 ? (
+            <p className={styles.subtitle}>No projects published yet.</p>
+          ) : (
+            <div className={styles.grid}>
+              {allProjects.map((project, idx) => (
+                <ProjectCard
+                  key={project.id || project.slug}
+                  project={project}
+                  indexLabel={
+                    project.featured
+                      ? `0${idx + 1} / Featured`
+                      : `0${idx + 1} / Project`
+                  }
+                />
+              ))}
+            </div>
+          )}
         </div>
       </main>
       <Footer />

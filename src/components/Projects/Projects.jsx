@@ -8,7 +8,7 @@ import SectionHeader from '@/components/common/SectionHeader';
 import ProjectCard from './ProjectCard';
 import styles from './Projects.module.scss';
 
-export default function Projects({ projects }) {
+export default function Projects({ projects, totalCount: totalCountProp }) {
   const trackRef = useRef(null);
   const dragStateRef = useRef({
     active: false,
@@ -23,7 +23,9 @@ export default function Projects({ projects }) {
 
   const featuredList = projects || portfolioData.featuredProjects;
   const totalCount =
-    portfolioData.featuredProjects.length + portfolioData.moreProjects.length;
+    typeof totalCountProp === 'number'
+      ? totalCountProp
+      : portfolioData.featuredProjects.length + portfolioData.moreProjects.length;
 
   const updateScrollButtons = useCallback(() => {
     const track = trackRef.current;
