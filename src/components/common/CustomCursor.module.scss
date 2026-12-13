@@ -1,0 +1,53 @@
+@use '../../styles/variables' as *;
+
+.cursorLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: $z-cursor;
+}
+
+.cursorDot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $accent-teal;
+  opacity: 0;
+  transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease, opacity 0.25s ease;
+  will-change: transform;
+
+  &[data-active='true'] {
+    width: 8px;
+    height: 8px;
+    background: $text-primary;
+  }
+}
+
+.cursorRing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba($accent-teal, 0.48);
+  background: rgba($accent-teal, 0.03);
+  opacity: 0;
+  transition:
+    width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    opacity 0.25s ease;
+  will-change: transform;
+
+  &[data-active='true'] {
+    width: 48px;
+    height: 48px;
+    border-color: rgba($accent-purple, 0.72);
+    background: rgba($accent-purple, 0.08);
+  }
+}

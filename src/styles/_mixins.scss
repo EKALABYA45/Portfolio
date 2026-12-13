@@ -1,0 +1,33 @@
+@use './variables' as *;
+
+@mixin respond-down($bp) {
+  @media (max-width: $bp) {
+    @content;
+  }
+}
+
+@mixin respond-up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin glass-surface($alpha: 0.65, $blur: 18px) {
+  background: rgba(20, 20, 27, $alpha);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid $border-subtle;
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $accent-teal;
+    outline-offset: 3px;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

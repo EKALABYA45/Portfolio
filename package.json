@@ -1,0 +1,27 @@
+{
+  "name": "ekalabya-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "cloudinary": "^2.11.0",
+    "gsap": "^3.12.7",
+    "lenis": "^1.2.3",
+    "lucide-react": "^0.475.0",
+    "mongoose": "^9.13.4",
+    "next": "^15.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sass": "^1.86.0",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.23.0",
+    "eslint-config-next": "^15.2.4"
+  }
+}

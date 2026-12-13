@@ -1,0 +1,179 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.timelineSection {
+  position: relative;
+  padding-block: clamp(5rem, 10vw, 8.5rem);
+  background: $bg-primary;
+  border-top: 1px solid $border-subtle;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+
+  @include respond-down($bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.colHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+
+  h3 {
+    font-family: $font-display;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: $text-primary;
+  }
+}
+
+.colIcon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba($accent-teal, 0.12);
+  color: $accent-teal;
+  border: 1px solid rgba($accent-teal, 0.25);
+
+  &[data-accent='purple'] {
+    background: rgba($accent-purple, 0.14);
+    color: $accent-purple;
+    border-color: rgba($accent-purple, 0.28);
+  }
+}
+
+.trackWrap {
+  position: relative;
+  padding-left: 1.85rem;
+}
+
+.trackBg,
+.trackProgress {
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+}
+
+.trackBg {
+  background: rgba(242, 242, 245, 0.08);
+}
+
+.trackProgress {
+  background: linear-gradient(180deg, $accent-teal 0%, $accent-purple 100%);
+  transform-origin: top center;
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.entryCard {
+  position: relative;
+  padding: 1.4rem;
+  border-radius: $radius-md;
+  @include glass-surface(0.7, 12px);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    border-color: rgba($accent-teal, 0.35);
+    transform: translateX(3px);
+  }
+
+  &[data-accent='purple']:hover {
+    border-color: rgba($accent-purple, 0.38);
+  }
+}
+
+.nodeDot {
+  position: absolute;
+  left: -1.85rem;
+  top: 1.65rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: $bg-primary;
+  border: 2.5px solid $accent-teal;
+  box-shadow: 0 0 12px rgba($accent-teal, 0.55);
+
+  [data-accent='purple'] & {
+    border-color: $accent-purple;
+    box-shadow: 0 0 12px rgba($accent-purple, 0.55);
+  }
+}
+
+.entryTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
+}
+
+.period {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: $font-mono;
+  font-size: 0.76rem;
+  color: $accent-teal;
+
+  [data-accent='purple'] & {
+    color: $accent-purple;
+  }
+}
+
+.company,
+.scoreBadge {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border-subtle;
+  color: $text-primary;
+}
+
+.entryTitle {
+  font-family: $font-display;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: $text-primary;
+  margin-bottom: 0.45rem;
+}
+
+.institution {
+  font-size: 0.92rem;
+  color: $text-muted;
+}
+
+.highlights {
+  margin-top: 0.75rem;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  li {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: $text-muted;
+
+    &::marker {
+      color: $accent-teal;
+    }
+  }
+}

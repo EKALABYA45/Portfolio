@@ -1,0 +1,241 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+@keyframes spinBorder {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.about {
+  position: relative;
+  padding-block: clamp(5rem, 10vw, 8.5rem);
+  background: linear-gradient(180deg, $bg-primary 0%, $bg-surface 55%, $bg-primary 100%);
+  border-top: 1px solid $border-subtle;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5rem);
+
+  @include respond-down($bp-lg) {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+}
+
+.contentCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.75;
+  color: $text-primary;
+  margin-bottom: 1.25rem;
+}
+
+.journey {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: $text-muted;
+  margin-bottom: 2rem;
+}
+
+.interestGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.interestItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: $radius-md;
+  @include glass-surface(0.65, 12px);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: $text-primary;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    border-color: rgba($accent-teal, 0.35);
+    transform: translateY(-2px);
+  }
+}
+
+.interestIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba($accent-teal, 0.12);
+  color: $accent-teal;
+  flex-shrink: 0;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.metaPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid $border-subtle;
+  font-size: 0.84rem;
+  color: $text-muted;
+}
+
+.metaIcon {
+  color: $accent-purple;
+  flex-shrink: 0;
+}
+
+// --------------------------------------------------
+// About Photo: Glass Frame + Rotating Border + Tilt + Curtain
+// --------------------------------------------------
+.photoCol {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem;
+}
+
+.glassFrame {
+  --mx: 50%;
+  --my: 30%;
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 4 / 5;
+  padding: 2px;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 42px rgba($accent-purple, 0.14);
+}
+
+.rotatingBorder {
+  position: absolute;
+  inset: -45%;
+  background: conic-gradient(
+    from 0deg,
+    $accent-teal 0deg,
+    transparent 95deg,
+    $accent-purple 180deg,
+    transparent 275deg,
+    $accent-teal 360deg
+  );
+  animation: spinBorder 11s linear infinite;
+  z-index: 0;
+}
+
+.frameViewport {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: calc($radius-lg - 2px);
+  overflow: hidden;
+  background: $bg-surface;
+}
+
+.photoInner {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.aboutPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.photoPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba($accent-teal, 0.1) 0%,
+    rgba($accent-purple, 0.08) 45%,
+    $bg-surface 90%
+  );
+}
+
+.placeholderIcon {
+  color: $accent-teal;
+  opacity: 0.75;
+}
+
+.placeholderTitle {
+  font-family: $font-display;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.placeholderHint {
+  font-size: 0.8rem;
+  color: $text-muted;
+
+  code {
+    font-family: $font-mono;
+    color: $accent-teal;
+  }
+}
+
+.reflection {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 210px at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba($accent-teal, 0.08) 38%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 0.3s ease;
+}
+
+.curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(180deg, $bg-surface-elevated 0%, $bg-primary 100%);
+  transform-origin: top center;
+  pointer-events: none;
+}
+
+@include reduced-motion {
+  .rotatingBorder {
+    animation: none;
+  }
+}

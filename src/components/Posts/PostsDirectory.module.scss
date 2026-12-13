@@ -1,0 +1,54 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.25rem;
+}
+
+.filterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: $radius-pill;
+  @include glass-surface(0.62, 10px);
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  color: $text-muted;
+  transition: all 0.22s ease;
+  @include focus-ring;
+
+  &:hover {
+    color: $text-primary;
+    border-color: rgba($accent-teal, 0.35);
+  }
+
+  &.filterActive {
+    background: rgba($accent-teal, 0.14);
+    border-color: $accent-teal;
+    color: $text-primary;
+    box-shadow: 0 0 20px rgba($accent-teal, 0.16);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+
+  @include respond-down($bp-lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-down($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.empty {
+  color: $text-muted;
+  font-size: 1rem;
+}

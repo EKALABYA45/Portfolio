@@ -1,0 +1,56 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.page {
+  min-height: 100vh;
+  padding-top: calc($nav-height + 2.5rem);
+  padding-bottom: 5rem;
+  background: $bg-primary;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: $font-mono;
+  font-size: 0.82rem;
+  color: $text-muted;
+  margin-bottom: 2rem;
+  transition: color 0.2s ease;
+  @include focus-ring;
+  border-radius: 4px;
+
+  &:hover {
+    color: $accent-teal;
+  }
+}
+
+.header {
+  margin-bottom: 2.25rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: $font-mono;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $accent-teal;
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  color: $text-primary;
+  margin-bottom: 0.85rem;
+}
+
+.subtitle {
+  max-width: 56ch;
+  color: $text-muted;
+  font-size: 1rem;
+  line-height: 1.7;
+}

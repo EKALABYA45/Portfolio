@@ -1,0 +1,160 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  position: relative;
+  padding-block: clamp(4.5rem, 8.5vw, 7.5rem);
+  background: $bg-primary;
+  border-top: 1px solid $border-subtle;
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.arrowBtn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  @include glass-surface(0.75, 12px);
+  border-color: rgba(242, 242, 245, 0.14);
+  color: $text-primary;
+  transition: all 0.22s ease;
+  @include focus-ring;
+
+  &:hover:not(:disabled) {
+    border-color: $accent-purple;
+    color: $accent-purple;
+    background: rgba($accent-purple, 0.1);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+
+.track {
+  display: flex;
+  gap: 1.35rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 1rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba($accent-purple, 0.35) transparent;
+  cursor: grab;
+  user-select: none;
+  -webkit-overflow-scrolling: touch;
+  @include focus-ring;
+  border-radius: $radius-lg;
+
+  &.trackDragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+  }
+
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba($accent-purple, 0.35);
+    border-radius: 99px;
+  }
+}
+
+.trackItem {
+  flex: 0 0 clamp(285px, 29vw, 370px);
+  scroll-snap-align: start;
+}
+
+.viewMoreCard {
+  height: 100%;
+  min-height: 360px;
+  padding: 2rem;
+  border-radius: $radius-lg;
+  @include glass-surface(0.7, 16px);
+  border: 1px dashed rgba($accent-purple, 0.42);
+  background:
+    radial-gradient(circle at 75% 20%, rgba($accent-purple, 0.14), transparent 58%),
+    radial-gradient(circle at 20% 80%, rgba($accent-teal, 0.12), transparent 58%),
+    rgba(20, 20, 27, 0.72);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.8rem;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  @include focus-ring;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-style: solid;
+    border-color: $accent-purple;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+
+    .viewMoreCta {
+      gap: 0.7rem;
+      color: $accent-purple;
+    }
+  }
+}
+
+.viewMoreIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: rgba($accent-purple, 0.14);
+  border: 1px solid rgba($accent-purple, 0.35);
+  color: $accent-purple;
+  margin-bottom: 0.35rem;
+}
+
+.viewMoreEyebrow {
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $accent-teal;
+}
+
+.viewMoreTitle {
+  font-family: $font-display;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.viewMoreDesc {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: $text-muted;
+}
+
+.viewMoreCta {
+  margin-top: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: $font-mono;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $text-primary;
+  transition: gap 0.22s ease, color 0.22s ease;
+}

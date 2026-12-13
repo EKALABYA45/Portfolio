@@ -1,0 +1,252 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.skills {
+  position: relative;
+  padding-block: clamp(5rem, 10vw, 8.5rem);
+  background: $bg-primary;
+  border-top: 1px solid $border-subtle;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2.25rem;
+}
+
+.filterTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: $radius-pill;
+  @include glass-surface(0.6, 10px);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: $text-muted;
+  transition: all 0.25s ease;
+  @include focus-ring;
+
+  &:hover {
+    color: $text-primary;
+    border-color: rgba($accent-teal, 0.35);
+  }
+
+  &.filterActive {
+    background: rgba($accent-teal, 0.14);
+    border-color: $accent-teal;
+    color: $text-primary;
+    box-shadow: 0 0 22px rgba($accent-teal, 0.16);
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: stretch;
+
+  @include respond-down($bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.visualizerCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: $radius-lg;
+  @include glass-surface(0.75, 16px);
+  padding: 1.4rem;
+  min-height: 360px;
+  position: relative;
+  overflow: hidden;
+  background-image: radial-gradient(
+    circle at 50% 45%,
+    rgba($accent-purple, 0.08) 0%,
+    rgba($accent-teal, 0.05) 45%,
+    transparent 75%
+  );
+}
+
+.visualizerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.visTag {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $accent-teal;
+}
+
+.visStatus {
+  font-family: $font-mono;
+  font-size: 0.76rem;
+  color: $text-muted;
+}
+
+.constellation {
+  position: relative;
+  flex: 1;
+  min-height: 270px;
+}
+
+.constellationSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.linkLine {
+  stroke: rgba(242, 242, 245, 0.07);
+  stroke-width: 0.35;
+  stroke-dasharray: 1.5 1.5;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease;
+
+  &.linkActive {
+    stroke: rgba($accent-teal, 0.42);
+    stroke-width: 0.5;
+  }
+}
+
+.visNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: $radius-pill;
+  @include glass-surface(0.88, 12px);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: $text-primary;
+  white-space: nowrap;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.25s ease,
+    box-shadow 0.25s ease;
+  @include focus-ring;
+
+  &[data-accent='teal'] {
+    border-color: rgba($accent-teal, 0.36);
+
+    svg {
+      color: $accent-teal;
+    }
+  }
+
+  &[data-accent='purple'] {
+    border-color: rgba($accent-purple, 0.38);
+
+    svg {
+      color: $accent-purple;
+    }
+  }
+
+  &:hover,
+  &.visNodeActive {
+    transform: translate(-50%, -50%) scale(1.07);
+    box-shadow: 0 0 24px rgba($accent-teal, 0.22);
+  }
+
+  &.visNodeDimmed {
+    opacity: 0.42;
+  }
+
+  @include respond-down($bp-sm) {
+    padding: 0.42rem 0.68rem;
+    font-size: 0.72rem;
+  }
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  align-content: start;
+}
+
+.categoryCard {
+  padding: 1.35rem;
+  border-radius: $radius-md;
+  @include glass-surface(0.7, 14px);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba($accent-teal, 0.3);
+  }
+
+  &[data-accent='purple']:hover {
+    border-color: rgba($accent-purple, 0.36);
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba($accent-teal, 0.12);
+  color: $accent-teal;
+
+  [data-accent='purple'] & {
+    background: rgba($accent-purple, 0.14);
+    color: $accent-purple;
+  }
+}
+
+.cardTitle {
+  font-family: $font-display;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.skillList {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skillChip {
+  padding: 0.38rem 0.72rem;
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(242, 242, 245, 0.08);
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  color: $text-muted;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+  @include focus-ring;
+
+  &:hover,
+  &.skillChipActive {
+    color: $text-primary;
+    border-color: rgba($accent-teal, 0.48);
+    background: rgba($accent-teal, 0.1);
+  }
+}

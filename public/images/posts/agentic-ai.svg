@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#0E0E15"/>
+  <radialGradient id="g1" cx="25%" cy="25%" r="60%">
+    <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.26"/>
+    <stop offset="100%" stop-color="#0E0E15" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="g2" cx="80%" cy="75%" r="55%">
+    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28"/>
+    <stop offset="100%" stop-color="#0E0E15" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="800" height="450" fill="url(#g1)"/>
+  <rect width="800" height="450" fill="url(#g2)"/>
+  <g stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1.5">
+    <path d="M180 225 H340 M460 225 H620 M400 130 V185 M400 265 V320" stroke-dasharray="6 6"/>
+  </g>
+  <rect x="80" y="185" width="120" height="80" rx="14" fill="#14141B" stroke="#2DD4BF" stroke-opacity="0.55"/>
+  <rect x="330" y="180" width="140" height="90" rx="16" fill="#181822" stroke="#8B5CF6" stroke-opacity="0.7"/>
+  <rect x="600" y="185" width="120" height="80" rx="14" fill="#14141B" stroke="#2DD4BF" stroke-opacity="0.55"/>
+  <rect x="340" y="65" width="120" height="65" rx="12" fill="#14141B" stroke="#F2F2F5" stroke-opacity="0.22"/>
+  <rect x="340" y="320" width="120" height="65" rx="12" fill="#14141B" stroke="#F2F2F5" stroke-opacity="0.22"/>
+  <text x="400" y="230" text-anchor="middle" fill="#F2F2F5" font-family="sans-serif" font-size="16" font-weight="700">ORCHESTRATOR</text>
+  <text x="140" y="230" text-anchor="middle" fill="#2DD4BF" font-family="monospace" font-size="13">PLANNER</text>
+  <text x="660" y="230" text-anchor="middle" fill="#2DD4BF" font-family="monospace" font-size="13">EXECUTOR</text>
+  <text x="400" y="102" text-anchor="middle" fill="#9A9AAB" font-family="monospace" font-size="12">TOOLS</text>
+  <text x="400" y="357" text-anchor="middle" fill="#9A9AAB" font-family="monospace" font-size="12">VERIFY</text>
+</svg>

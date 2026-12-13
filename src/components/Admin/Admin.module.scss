@@ -1,0 +1,476 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// Locked Gate (when accessing /admin without a valid signed session cookie)
+.lockedPage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: $bg-primary;
+}
+
+.lockedCard {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.25rem;
+  border-radius: $radius-lg;
+  @include glass-surface(0.84, 16px);
+  border-color: rgba($accent-teal, 0.3);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.lockedIcon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba($accent-teal, 0.14);
+  border: 1px solid rgba($accent-teal, 0.34);
+  color: $accent-teal;
+}
+
+.lockedTitle {
+  font-family: $font-display;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.lockedDesc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: $text-muted;
+}
+
+.lockedForm {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.inputWrap {
+  position: relative;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  padding: 0.82rem 2.75rem 0.82rem 1rem;
+  border-radius: $radius-sm;
+  background: rgba(11, 11, 15, 0.85);
+  border: 1px solid $border-subtle;
+  color: $text-primary;
+  font-family: $font-mono;
+  font-size: 0.94rem;
+
+  &:focus {
+    outline: none;
+    border-color: $accent-teal;
+    box-shadow: 0 0 0 3px rgba($accent-teal, 0.16);
+  }
+}
+
+.toggleBtn {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: $text-muted;
+  @include focus-ring;
+
+  &:hover {
+    color: $text-primary;
+  }
+}
+
+.errorText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: #fca5a5;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: $radius-pill;
+  background: linear-gradient(135deg, $accent-teal, #1fb8a6);
+  color: #071313;
+  font-weight: 700;
+  font-size: 0.92rem;
+  @include focus-ring;
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+.backLink {
+  margin-top: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: $font-mono;
+  font-size: 0.8rem;
+  color: $text-muted;
+  @include focus-ring;
+  border-radius: 4px;
+
+  &:hover {
+    color: $accent-teal;
+  }
+}
+
+// Dashboard Shell
+.dashboard {
+  min-height: 100vh;
+  background: $bg-primary;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(11, 11, 15, 0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid $border-subtle;
+}
+
+.topbarInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+
+.brandGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brandBadge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba($accent-teal, 0.2), rgba($accent-purple, 0.22));
+  border: 1px solid rgba($accent-teal, 0.4);
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: $text-primary;
+}
+
+.dashTitle {
+  font-family: $font-display;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.sessionMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $accent-teal;
+}
+
+.topbarActions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.ghostBtn,
+.logoutBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: $radius-pill;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  @include focus-ring;
+}
+
+.ghostBtn {
+  border: 1px solid $border-subtle;
+  color: $text-muted;
+
+  &:hover {
+    color: $text-primary;
+    border-color: rgba($accent-teal, 0.4);
+  }
+}
+
+.logoutBtn {
+  border: 1px solid rgba(#f87171, 0.38);
+  background: rgba(#f87171, 0.1);
+  color: #fca5a5;
+
+  &:hover:not(:disabled) {
+    background: rgba(#f87171, 0.2);
+    border-color: #f87171;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.main {
+  padding-block: 2rem 4rem;
+}
+
+.tabBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.tabBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: $radius-pill;
+  @include glass-surface(0.65, 10px);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: $text-muted;
+  transition: all 0.2s ease;
+  @include focus-ring;
+
+  &:hover {
+    color: $text-primary;
+    border-color: rgba($accent-teal, 0.35);
+  }
+
+  &.tabActive {
+    background: rgba($accent-teal, 0.14);
+    border-color: $accent-teal;
+    color: $text-primary;
+  }
+}
+
+.panel {
+  padding: 1.75rem;
+  border-radius: $radius-lg;
+  @include glass-surface(0.74, 14px);
+}
+
+.panelTitle {
+  font-family: $font-display;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: $text-primary;
+  margin-bottom: 0.6rem;
+}
+
+.panelDesc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: $text-muted;
+  max-width: 65ch;
+}
+
+// System Status Card
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinIcon {
+  animation: spin 0.9s linear infinite;
+}
+
+.statusCard {
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border-radius: $radius-lg;
+  @include glass-surface(0.76, 14px);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.statusHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.statusEyebrow {
+  display: block;
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $accent-teal;
+  margin-bottom: 0.25rem;
+}
+
+.refreshBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: $radius-pill;
+  border: 1px solid rgba($accent-teal, 0.36);
+  background: rgba($accent-teal, 0.1);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: $accent-teal;
+  transition: background-color 0.2s ease;
+  @include focus-ring;
+
+  &:hover:not(:disabled) {
+    background: rgba($accent-teal, 0.2);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.statusErrorBanner {
+  padding: 0.75rem 1rem;
+  border-radius: $radius-sm;
+  background: rgba(#f87171, 0.12);
+  border: 1px solid rgba(#f87171, 0.35);
+  color: #fca5a5;
+  font-size: 0.88rem;
+}
+
+.statusGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+
+  @include respond-down($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.serviceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: $radius-md;
+  background: rgba(11, 11, 15, 0.68);
+  border: 1px solid $border-subtle;
+}
+
+.serviceInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.serviceIcon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba($accent-purple, 0.14);
+  border: 1px solid rgba($accent-purple, 0.28);
+  color: $accent-purple;
+  flex-shrink: 0;
+}
+
+.serviceName {
+  font-family: $font-display;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: $text-primary;
+  margin-bottom: 0.25rem;
+}
+
+.serviceMsg {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: $text-muted;
+}
+
+.missingVars {
+  margin-top: 0.35rem;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: #fca5a5;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: $radius-pill;
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.badgePending {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid $border-subtle;
+  color: $text-muted;
+}
+
+.badgeOk {
+  background: rgba($accent-teal, 0.14);
+  border: 1px solid rgba($accent-teal, 0.42);
+  color: $accent-teal;
+}
+
+.badgeFail {
+  background: rgba(#f87171, 0.14);
+  border: 1px solid rgba(#f87171, 0.42);
+  color: #fca5a5;
+}
+
+.checkedAt {
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  color: $text-subtle;
+}
+

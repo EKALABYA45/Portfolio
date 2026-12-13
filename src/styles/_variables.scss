@@ -1,0 +1,44 @@
+// Design System Tokens
+$bg-primary: #0b0b0f;
+$bg-surface: #14141b;
+$bg-surface-elevated: #1b1b25;
+
+$text-primary: #f2f2f5;
+$text-muted: #9a9aab;
+$text-subtle: rgba(242, 242, 245, 0.56);
+
+$accent-teal: #2dd4bf;
+$accent-purple: #8b5cf6;
+
+$border-subtle: rgba(242, 242, 245, 0.08);
+$border-glow-teal: rgba(45, 212, 191, 0.32);
+$border-glow-purple: rgba(139, 92, 246, 0.34);
+
+// Typography
+$font-display: var(--font-syne), 'Syne', sans-serif;
+$font-sans: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+$font-mono: var(--font-mono), 'JetBrains Mono', monospace;
+
+// Layout & Spacing
+$container-max: 1320px;
+$nav-height: 76px;
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 22px;
+$radius-pill: 999px;
+
+// Breakpoints
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// Z-index scale
+$z-bg: 0;
+$z-hero-text: 1;
+$z-hero-back-canvas: 2;
+$z-hero-photo: 3;
+$z-hero-front-canvas: 4;
+$z-hero-content: 6;
+$z-navbar: 50;
+$z-cursor: 100;
