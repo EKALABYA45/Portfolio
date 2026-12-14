@@ -12,6 +12,7 @@ import HireMe from '@/components/HireMe/HireMe';
 import Contact from '@/components/Contact/Contact';
 import Footer from '@/components/Footer/Footer';
 import { getPublicProjects } from '@/lib/projectsRepository';
+import { getPublicPosts } from '@/lib/postsRepository';
 import styles from './page.module.scss';
 
 export const dynamic = 'force-dynamic';
@@ -21,7 +22,10 @@ export default async function HomePage() {
   const hasHeroPhoto = fs.existsSync(path.join(imagesDir, 'hero.png'));
   const hasAboutPhoto = fs.existsSync(path.join(imagesDir, 'about.jpg'));
 
-  const { featuredProjects, totalCount } = await getPublicProjects();
+  const [{ featuredProjects, totalCount }, { posts }] = await Promise.all([
+    getPublicProjects(),
+    getPublicPosts({ limit: 8 }),
+  ]);
 
   return (
     <>
@@ -31,7 +35,7 @@ export default async function HomePage() {
         <About hasAboutPhoto={hasAboutPhoto} />
         <Skills />
         <Projects projects={featuredProjects} totalCount={totalCount} />
-        <LatestPosts />
+        <LatestPosts posts={posts} />
         <Timeline />
         <Achievements />
         <HireMe />

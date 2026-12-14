@@ -3,12 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, ArrowUpRight, Newspaper } from 'lucide-react';
-import { portfolioData } from '@/data/portfolio';
 import SectionHeader from '@/components/common/SectionHeader';
 import PostCard from './PostCard';
 import styles from './LatestPosts.module.scss';
 
-export default function LatestPosts({ posts }) {
+export default function LatestPosts({ posts = [] }) {
   const trackRef = useRef(null);
   const dragStateRef = useRef({
     active: false,
@@ -19,9 +18,11 @@ export default function LatestPosts({ posts }) {
 
   const [isDragging, setIsDragging] = useState(false);
   const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
+  const [canNext, setCanNext] = useState(false);
 
-  const postList = (posts || portfolioData.posts).filter((p) => p.published !== false);
+  const postList = Array.isArray(posts)
+    ? posts.filter((p) => p.published !== false)
+    : [];
 
   const updateScrollButtons = useCallback(() => {
     const track = trackRef.current;
@@ -34,7 +35,7 @@ export default function LatestPosts({ posts }) {
     updateScrollButtons();
     window.addEventListener('resize', updateScrollButtons);
     return () => window.removeEventListener('resize', updateScrollButtons);
-  }, [updateScrollButtons]);
+  }, [updateScrollButtons, postList.length]);
 
   const scrollByStep = (direction) => {
     const track = trackRef.current;
@@ -141,11 +142,25 @@ export default function LatestPosts({ posts }) {
           onPointerCancel={stopDrag}
           onClickCapture={handleClickCapture}
         >
-          {postList.map((post) => (
-            <div key={post.id || post.slug} className={styles.trackItem}>
-              <PostCard post={post} />
+          {postList.length === 0 ? (
+            <div className={styles.trackItem}>
+              <div className={styles.emptyCard}>
+                <span className={styles.viewMoreIcon} aria-hidden="true">
+                  <Newspaper size={22} />
+                </span>
+                <h3 className={styles.viewMoreTitle}>No Published Posts Yet</h3>
+                <p className={styles.viewMoreDesc}>
+                  Published posts from your dashboard will appear here automatically.
+                </p>
+              </div>
             </div>
-          ))}
+          ) : (
+            postList.map((post) => (
+              <div key={post.id || post.slug} className={styles.trackItem}>
+                <PostCard post={post} />
+              </div>
+            ))
+          )}
 
           <div className={styles.trackItem}>
             <Link href="/posts" className={styles.viewMoreCard}>

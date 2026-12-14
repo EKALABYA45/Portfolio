@@ -1,20 +1,19 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Calendar, Play } from 'lucide-react';
+import { ArrowLeft, Calendar, Pin } from 'lucide-react';
 import Navbar from '@/components/Navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
+import PostMediaGallery from '@/components/Posts/PostMediaGallery';
+import SharePostButton from '@/components/Posts/SharePostButton';
 import { portfolioData } from '@/data/portfolio';
+import { getPublicPostBySlug } from '@/lib/postsRepository';
 import styles from './page.module.scss';
 
-export function generateStaticParams() {
-  return portfolioData.posts.map((post) => ({
-    slug: post.slug,
-  }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = portfolioData.posts.find((p) => p.slug === slug);
+  const { post } = await getPublicPostBySlug(slug);
   if (!post) {
     return { title: 'Post Not Found' };
   }
@@ -26,13 +25,26 @@ export async function generateMetadata({ params }) {
 
 export default async function PostDetailPage({ params }) {
   const { slug } = await params;
-  const post = portfolioData.posts.find(
-    (p) => p.slug === slug && p.published !== false
-  );
+  const { post } = await getPublicPostBySlug(slug);
 
   if (!post) {
     notFound();
   }
+
+  const formattedDate = post.createdAt
+    ? new Date(post.createdAt).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })
+    : '';
+
+  const paragraphs = Array.isArray(post.body)
+    ? post.body
+    : String(post.body || '')
+        .split(/\n{2,}/)
+        .map((p) => p.trim())
+        .filter(Boolean);
 
   return (
     <>
@@ -46,17 +58,27 @@ export default async function PostDetailPage({ params }) {
             </Link>
 
             <header className={styles.header}>
-              <div className={styles.meta}>
-                {post.createdAt && (
-                  <span className={styles.date}>
-                    <Calendar size={14} aria-hidden="true" />
-                    <span>{post.createdAt}</span>
-                  </span>
-                )}
+              <div className={styles.metaRow}>
+                <div className={styles.metaLeft}>
+                  {formattedDate && (
+                    <span className={styles.date}>
+                      <Calendar size={14} aria-hidden="true" />
+                      <span>{formattedDate}</span>
+                    </span>
+                  )}
+                  {post.pinned && (
+                    <span className={styles.pinBadge}>
+                      <Pin size={12} aria-hidden="true" />
+                      <span>Pinned</span>
+                    </span>
+                  )}
+                </div>
+
+                <SharePostButton title={post.title} />
               </div>
 
               <h1 className={styles.title}>{post.title}</h1>
-              <p className={styles.excerpt}>{post.excerpt}</p>
+              {post.excerpt && <p className={styles.excerpt}>{post.excerpt}</p>}
 
               {Array.isArray(post.tags) && post.tags.length > 0 && (
                 <ul className={styles.tagList} aria-label="Post tags">
@@ -69,57 +91,12 @@ export default async function PostDetailPage({ params }) {
               )}
             </header>
 
-            {Array.isArray(post.media) && post.media.length > 0 && (
-              <div className={styles.mediaStack}>
-                {post.media.map((item, idx) => (
-                  <figure key={`${item.url || item.poster}-${idx}`} className={styles.mediaCard}>
-                    {item.type === 'video' ? (
-                      item.url ? (
-                        <video
-                          controls
-                          poster={item.poster}
-                          className={styles.videoPlayer}
-                        >
-                          <source src={item.url} />
-                        </video>
-                      ) : (
-                        <div className={styles.videoSampleBox}>
-                          {item.poster && (
-                            <img
-                              src={item.poster}
-                              alt={item.caption || post.title}
-                              className={styles.mediaImg}
-                            />
-                          )}
-                          <div className={styles.videoOverlay}>
-                            <span className={styles.playPill}>
-                              <Play size={16} aria-hidden="true" />
-                              <span>Sample Video Post Preview</span>
-                            </span>
-                          </div>
-                        </div>
-                      )
-                    ) : (
-                      <img
-                        src={item.url}
-                        alt={item.caption || post.title}
-                        className={styles.mediaImg}
-                      />
-                    )}
-                    {item.caption && (
-                      <figcaption className={styles.caption}>{item.caption}</figcaption>
-                    )}
-                  </figure>
-                ))}
-              </div>
-            )}
+            <PostMediaGallery media={post.media} title={post.title} />
 
             <div className={styles.bodyContent}>
-              {Array.isArray(post.body) ? (
-                post.body.map((paragraph, i) => <p key={i}>{paragraph}</p>)
-              ) : (
-                <p>{post.body}</p>
-              )}
+              {paragraphs.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
             </div>
           </div>
         </article>

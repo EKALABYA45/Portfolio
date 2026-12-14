@@ -4,7 +4,10 @@ import Navbar from '@/components/Navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
 import PostsDirectory from '@/components/Posts/PostsDirectory';
 import { portfolioData } from '@/data/portfolio';
+import { getPublicPosts } from '@/lib/postsRepository';
 import styles from './page.module.scss';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: `Posts & Updates — ${portfolioData.personal.name}`,
@@ -12,7 +15,9 @@ export const metadata = {
     'Photo and video posts covering hackathons, serverless AWS backends, and full-stack builds.',
 };
 
-export default function PostsPage() {
+export default async function PostsPage() {
+  const { posts, error } = await getPublicPosts({ limit: 100 });
+
   return (
     <>
       <Navbar />
@@ -29,9 +34,14 @@ export default function PostsPage() {
             <p className={styles.subtitle}>
               Filter photo and video updates by tag to explore technical notes and project milestones.
             </p>
+            {error && (
+              <p className={styles.dbNotice} role="status">
+                {error}
+              </p>
+            )}
           </header>
 
-          <PostsDirectory posts={portfolioData.posts} />
+          <PostsDirectory posts={posts} />
         </div>
       </main>
       <Footer />

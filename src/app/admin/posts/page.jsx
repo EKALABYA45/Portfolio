@@ -1,11 +1,10 @@
-import AdminSectionStub from '@/components/Admin/AdminSectionStub';
+import { Suspense } from 'react';
+import PostsManager from '@/components/Admin/Posts/PostsManager';
 
 export default function AdminPostsPage() {
   return (
-    <AdminSectionStub
-      phase="Next: Phase 2"
-      title="Posts & Media Uploads"
-      description="Create, edit, publish/unpublish, pin, search, sort, bulk-delete, and upload multiple photos & videos directly to Cloudinary."
-    />
+    <Suspense fallback={<div style={{ color: '#9A9AAB' }}>Loading posts...</div>}>
+      <PostsManager />
+    </Suspense>
   );
 }

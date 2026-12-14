@@ -1,5 +1,10 @@
 import { v2 as cloudinary } from 'cloudinary';
 
+export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+export const ALLOWED_VIDEO_TYPES = ['video/mp4', 'video/webm'];
+export const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10MB
+export const MAX_VIDEO_BYTES = 100 * 1024 * 1024; // 100MB
+
 function getMissingCloudinaryVars() {
   if (process.env.CLOUDINARY_URL) {
     return [];
@@ -94,5 +99,69 @@ export async function pingCloudinary() {
       message: sanitizeCloudinaryError(err),
       missingVars: err?.missingVars || [],
     };
+  }
+}
+
+export function validateUploadRequest({ mimeType, fileSize }) {
+  const isImage = ALLOWED_IMAGE_TYPES.includes(mimeType);
+  const isVideo = ALLOWED_VIDEO_TYPES.includes(mimeType);
+
+  if (!isImage && !isVideo) {
+    return {
+      valid: false,
+      error: 'Only JPG, PNG, WEBP images and MP4, WEBM videos are allowed.',
+    };
+  }
+
+  if (typeof fileSize !== 'number' || !Number.isFinite(fileSize) || fileSize <= 0) {
+    return { valid: false, error: 'Invalid file size.' };
+  }
+
+  if (isImage && fileSize > MAX_IMAGE_BYTES) {
+    return { valid: false, error: 'Images must be 10MB or smaller.' };
+  }
+
+  if (isVideo && fileSize > MAX_VIDEO_BYTES) {
+    return { valid: false, error: 'Videos must be 100MB or smaller.' };
+  }
+
+  return {
+    valid: true,
+    resourceType: isVideo ? 'video' : 'image',
+    mediaType: isVideo ? 'video' : 'photo',
+  };
+}
+
+export function createSignedUploadParams({ folder = 'portfolio/posts', resourceType = 'image' }) {
+  const client = configureCloudinary();
+  const cfg = client.config();
+  const timestamp = Math.round(Date.now() / 1000);
+
+  const paramsToSign = {
+    folder,
+    timestamp,
+  };
+
+  const signature = client.utils.api_sign_request(paramsToSign, cfg.api_secret);
+
+  return {
+    signature,
+    timestamp,
+    folder,
+    resourceType,
+    apiKey: cfg.api_key,
+    cloudName: cfg.cloud_name,
+    uploadUrl: `https://api.cloudinary.com/v1_1/${cfg.cloud_name}/${resourceType}/upload`,
+  };
+}
+
+export async function deleteCloudinaryAsset(publicId, mediaType = 'photo') {
+  if (!publicId || typeof publicId !== 'string') return;
+  try {
+    const client = configureCloudinary();
+    const resourceType = mediaType === 'video' ? 'video' : 'image';
+    await client.uploader.destroy(publicId, { resource_type: resourceType });
+  } catch (err) {
+    console.error('[cloudinary] Failed deleting asset:', publicId, err?.message);
   }
 }

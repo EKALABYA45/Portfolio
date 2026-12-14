@@ -48,7 +48,38 @@
   }
 }
 
+.emptyBox {
+  padding: 3rem 1.5rem;
+  border-radius: $radius-lg;
+  @include glass-surface(0.65, 12px);
+  text-align: center;
+}
+
 .empty {
   color: $text-muted;
   font-size: 1rem;
+}
+
+.loadMoreWrap {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.loadMoreBtn {
+  padding: 0.78rem 1.5rem;
+  border-radius: $radius-pill;
+  @include glass-surface(0.75, 12px);
+  border-color: rgba($accent-teal, 0.38);
+  font-family: $font-mono;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: $accent-teal;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  @include focus-ring;
+
+  &:hover {
+    background: rgba($accent-teal, 0.14);
+    transform: translateY(-2px);
+  }
 }

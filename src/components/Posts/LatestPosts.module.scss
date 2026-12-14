@@ -82,6 +82,19 @@
   scroll-snap-align: start;
 }
 
+.emptyCard {
+  height: 100%;
+  min-height: 360px;
+  padding: 2rem;
+  border-radius: $radius-lg;
+  @include glass-surface(0.66, 14px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
 .viewMoreCard {
   height: 100%;
   min-height: 360px;

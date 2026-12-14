@@ -9,7 +9,7 @@
 }
 
 .inner {
-  max-width: 820px;
+  max-width: 860px;
   margin-inline: auto;
 }
 
@@ -34,8 +34,20 @@
   margin-bottom: 2rem;
 }
 
-.meta {
-  margin-bottom: 0.85rem;
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.metaLeft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .date {
@@ -45,6 +57,19 @@
   font-family: $font-mono;
   font-size: 0.78rem;
   color: $accent-teal;
+}
+
+.pinBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: $radius-pill;
+  background: rgba($accent-purple, 0.16);
+  border: 1px solid rgba($accent-purple, 0.36);
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $accent-purple;
 }
 
 .title {
@@ -80,69 +105,14 @@
   color: $text-muted;
 }
 
-.mediaStack {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  margin-bottom: 2.25rem;
-}
-
-.mediaCard {
-  border-radius: $radius-lg;
-  @include glass-surface(0.75, 14px);
-  overflow: hidden;
-}
-
-.mediaImg,
-.videoPlayer {
-  width: 100%;
-  max-height: 480px;
-  object-fit: cover;
-  display: block;
-}
-
-.videoSampleBox {
-  position: relative;
-}
-
-.videoOverlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(11, 11, 15, 0.38);
-}
-
-.playPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.7rem 1.25rem;
-  border-radius: $radius-pill;
-  @include glass-surface(0.88, 12px);
-  border-color: rgba($accent-teal, 0.45);
-  font-family: $font-mono;
-  font-size: 0.82rem;
-  color: $accent-teal;
-}
-
-.caption {
-  padding: 0.85rem 1.25rem;
-  border-top: 1px solid $border-subtle;
-  font-family: $font-mono;
-  font-size: 0.76rem;
-  color: $text-muted;
-}
-
 .bodyContent {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 
   p {
-    font-size: 1.02rem;
-    line-height: 1.8;
+    font-size: 1.03rem;
+    line-height: 1.82;
     color: $text-primary;
   }
 }

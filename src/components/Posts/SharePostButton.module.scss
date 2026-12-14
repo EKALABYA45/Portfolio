@@ -1,0 +1,21 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.shareBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.46rem 0.9rem;
+  border-radius: $radius-pill;
+  @include glass-surface(0.7, 10px);
+  border-color: rgba($accent-teal, 0.34);
+  font-family: $font-mono;
+  font-size: 0.76rem;
+  color: $accent-teal;
+  transition: background-color 0.2s ease;
+  @include focus-ring;
+
+  &:hover {
+    background: rgba($accent-teal, 0.14);
+  }
+}
