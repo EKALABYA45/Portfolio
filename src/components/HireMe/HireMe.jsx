@@ -10,6 +10,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
+import { validateEnquiryPayload } from '@/lib/enquiryValidation';
 import SectionHeader from '@/components/common/SectionHeader';
 import styles from './HireMe.module.scss';
 
@@ -25,14 +26,22 @@ const INITIAL_ENQUIRY = {
   type: portfolioData.hireMe.websiteTypes[0],
   budget: portfolioData.hireMe.budgetRanges[1],
   message: '',
+  website: '', // honeypot
 };
 
-function validateEnquiry(values) {
+function validateClientFields(values) {
   const errors = {};
   if (!values.name.trim() || values.name.trim().length < 2) {
     errors.name = 'Please enter your name (at least 2 characters).';
   }
-  if (!values.contact.trim() || values.contact.trim().length < 5) {
+  const contactVal = values.contact.trim();
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactVal);
+  const digitsOnly = contactVal.replace(/\D/g, '');
+  const isPhone =
+    /^[+\d\s().-]{7,25}$/.test(contactVal) &&
+    digitsOnly.length >= 7 &&
+    digitsOnly.length <= 15;
+  if (!isEmail && !isPhone) {
     errors.contact = 'Please enter a valid email address or phone number.';
   }
   if (!values.type.trim()) {
@@ -50,6 +59,8 @@ function validateEnquiry(values) {
 export default function HireMe() {
   const [form, setForm] = useState(INITIAL_ENQUIRY);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
@@ -58,19 +69,50 @@ export default function HireMe() {
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
+    if (submitError) setSubmitError('');
     if (submitted) setSubmitted(false);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const nextErrors = validateEnquiry(form);
-    if (Object.keys(nextErrors).length > 0) {
-      setErrors(nextErrors);
+    const fieldErrors = validateClientFields(form);
+    if (Object.keys(fieldErrors).length > 0) {
+      setErrors(fieldErrors);
       return;
     }
 
-    setSubmitted(true);
-    setForm(INITIAL_ENQUIRY);
+    const serverShape = validateEnquiryPayload(form);
+    if (!serverShape.valid) {
+      setSubmitError(serverShape.error);
+      return;
+    }
+
+    setSubmitting(true);
+    setSubmitError('');
+    setSubmitted(false);
+
+    try {
+      const res = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        setSubmitError(
+          data?.error || 'Could not submit your enquiry. Please try again.'
+        );
+        return;
+      }
+
+      setSubmitted(true);
+      setForm(INITIAL_ENQUIRY);
+    } catch {
+      setSubmitError('Network error while sending your enquiry. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -135,6 +177,20 @@ export default function HireMe() {
               <h3 className={styles.blockTitle}>Tell me about your project</h3>
             </div>
 
+            {/* Honeypot anti-spam field */}
+            <div className={styles.honeypotField} aria-hidden="true">
+              <label htmlFor="hire-website">Website</label>
+              <input
+                id="hire-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={form.website}
+                onChange={handleChange}
+              />
+            </div>
+
             <div className={styles.formRow}>
               <div className={styles.field}>
                 <label htmlFor="hire-name" className={styles.label}>
@@ -147,6 +203,7 @@ export default function HireMe() {
                   placeholder="Full name"
                   value={form.name}
                   onChange={handleChange}
+                  disabled={submitting}
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'hire-error-name' : undefined}
                   className={styles.input}
@@ -170,6 +227,7 @@ export default function HireMe() {
                   placeholder="you@domain.com or +91..."
                   value={form.contact}
                   onChange={handleChange}
+                  disabled={submitting}
                   aria-invalid={Boolean(errors.contact)}
                   aria-describedby={errors.contact ? 'hire-error-contact' : undefined}
                   className={styles.input}
@@ -193,6 +251,7 @@ export default function HireMe() {
                   name="type"
                   value={form.type}
                   onChange={handleChange}
+                  disabled={submitting}
                   className={styles.select}
                 >
                   {portfolioData.hireMe.websiteTypes.map((t) => (
@@ -212,6 +271,7 @@ export default function HireMe() {
                   name="budget"
                   value={form.budget}
                   onChange={handleChange}
+                  disabled={submitting}
                   className={styles.select}
                 >
                   {portfolioData.hireMe.budgetRanges.map((b) => (
@@ -234,6 +294,7 @@ export default function HireMe() {
                 placeholder="Briefly describe goals, features, and target timeline..."
                 value={form.message}
                 onChange={handleChange}
+                disabled={submitting}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'hire-error-message' : undefined}
                 className={styles.textarea}
@@ -246,9 +307,16 @@ export default function HireMe() {
               )}
             </div>
 
+            {submitError && (
+              <p className={styles.submitErrorBanner} role="alert">
+                <AlertCircle size={15} aria-hidden="true" />
+                <span>{submitError}</span>
+              </p>
+            )}
+
             <div className={styles.submitRow}>
-              <button type="submit" className={styles.submitBtn}>
-                <span>Submit Enquiry</span>
+              <button type="submit" disabled={submitting} className={styles.submitBtn}>
+                <span>{submitting ? 'Sending...' : 'Submit Enquiry'}</span>
                 <Send size={16} aria-hidden="true" />
               </button>
 
@@ -256,7 +324,7 @@ export default function HireMe() {
                 <p className={styles.successNote} role="status">
                   <Check size={15} aria-hidden="true" />
                   <span>
-                    Enquiry validated! (Phase B will save enquiries directly to MongoDB.)
+                    Thank you! Your enquiry has been received and saved.
                   </span>
                 </p>
               )}

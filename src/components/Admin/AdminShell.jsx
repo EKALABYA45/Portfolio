@@ -25,7 +25,7 @@ const NAV_ITEMS = [
   { href: '/admin/posts', label: 'Posts', icon: FileText },
   { href: '/admin/projects', label: 'Projects', icon: FolderKanban },
   { href: '/admin/media', label: 'Media', icon: Images },
-  { href: '/admin/enquiries', label: 'Enquiries', icon: Inbox },
+  { href: '/admin/enquiries', label: 'Enquiries', icon: Inbox, showBadge: true },
   { href: '/admin/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -39,14 +39,33 @@ function getPageTitle(pathname) {
   return 'Dashboard';
 }
 
-export default function AdminShell({ sessionExp, children }) {
+export default function AdminShell({
+  sessionExp,
+  initialNewEnquiries = 0,
+  children,
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [newEnquiriesCount, setNewEnquiriesCount] = useState(initialNewEnquiries);
   const [minutesLeft, setMinutesLeft] = useState(() =>
     sessionExp ? Math.max(1, Math.round((sessionExp - Date.now()) / 60000)) : 120
   );
+
+  useEffect(() => {
+    setNewEnquiriesCount(initialNewEnquiries);
+  }, [initialNewEnquiries]);
+
+  useEffect(() => {
+    const handleBadgeUpdate = (e) => {
+      if (typeof e?.detail?.newCount === 'number') {
+        setNewEnquiriesCount(e.detail.newCount);
+      }
+    };
+    window.addEventListener('em-enquiries-updated', handleBadgeUpdate);
+    return () => window.removeEventListener('em-enquiries-updated', handleBadgeUpdate);
+  }, []);
 
   useEffect(() => {
     setDrawerOpen(false);
@@ -134,7 +153,15 @@ export default function AdminShell({ sessionExp, children }) {
                       className={`${styles.navLink} ${active ? styles.navActive : ''}`}
                     >
                       <Icon size={18} aria-hidden="true" />
-                      <span>{item.label}</span>
+                      <span className={styles.navLabel}>{item.label}</span>
+                      {item.showBadge && newEnquiriesCount > 0 && (
+                        <span
+                          className={styles.navBadge}
+                          aria-label={`${newEnquiriesCount} new enquiries`}
+                        >
+                          {newEnquiriesCount}
+                        </span>
+                      )}
                     </Link>
                   </li>
                 );
@@ -143,10 +170,10 @@ export default function AdminShell({ sessionExp, children }) {
           </nav>
 
           <div className={styles.sidebarFooter}>
-            <Link href="/" className={styles.footerLink}>
+            <a href="/" className={styles.footerLink}>
               <ExternalLink size={17} aria-hidden="true" />
               <span>View Site</span>
-            </Link>
+            </a>
 
             <button
               type="button"

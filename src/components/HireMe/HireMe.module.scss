@@ -196,6 +196,28 @@
   margin-bottom: 0.25rem;
 }
 
+.honeypotField {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.submitErrorBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.78rem 0.95rem;
+  border-radius: $radius-sm;
+  background: rgba(#ef4444, 0.12);
+  border: 1px solid rgba(#ef4444, 0.38);
+  color: #fca5a5;
+  font-size: 0.85rem;
+}
+
 .formRow {
   display: grid;
   grid-template-columns: 1fr 1fr;

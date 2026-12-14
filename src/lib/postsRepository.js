@@ -1,3 +1,4 @@
+import { unstable_noStore as noStore } from 'next/cache';
 import { connectDB } from './db.js';
 import Post from '../models/Post.js';
 import { serializePost } from './postsValidation.js';
@@ -49,6 +50,7 @@ function serializePublicPost(doc) {
 }
 
 export async function getPublicPosts({ limit = 50 } = {}) {
+  noStore();
   try {
     await connectDB();
     const docs = await Post.find({ published: true })
@@ -70,6 +72,7 @@ export async function getPublicPosts({ limit = 50 } = {}) {
 }
 
 export async function getPublicPostBySlug(slug) {
+  noStore();
   if (!slug || typeof slug !== 'string') {
     return { post: null, error: null };
   }

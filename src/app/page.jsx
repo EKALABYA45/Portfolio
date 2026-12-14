@@ -22,10 +22,11 @@ export default async function HomePage() {
   const hasHeroPhoto = fs.existsSync(path.join(imagesDir, 'hero.png'));
   const hasAboutPhoto = fs.existsSync(path.join(imagesDir, 'about.jpg'));
 
-  const [{ featuredProjects, totalCount }, { posts }] = await Promise.all([
-    getPublicProjects(),
-    getPublicPosts({ limit: 8 }),
-  ]);
+  const [{ featuredProjects, totalCount }, { posts, error: postsError }] =
+    await Promise.all([
+      getPublicProjects(),
+      getPublicPosts({ limit: 8 }),
+    ]);
 
   return (
     <>
@@ -35,7 +36,7 @@ export default async function HomePage() {
         <About hasAboutPhoto={hasAboutPhoto} />
         <Skills />
         <Projects projects={featuredProjects} totalCount={totalCount} />
-        <LatestPosts posts={posts} />
+        <LatestPosts posts={posts} error={postsError} />
         <Timeline />
         <Achievements />
         <HireMe />

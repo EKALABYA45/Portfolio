@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
   UploadCloud,
@@ -48,6 +49,7 @@ function toInitialMedia(post) {
 }
 
 export default function PostEditor({ initialPost = null, onSaved, onCancel }) {
+  const router = useRouter();
   const { showToast } = useToast();
   const isEdit = Boolean(initialPost?.id);
 
@@ -382,6 +384,7 @@ export default function PostEditor({ initialPost = null, onSaved, onCancel }) {
         description: data?.post?.title || payload.title,
         variant: 'success',
       });
+      router.refresh();
       onSaved(data.post);
     } catch {
       setFormError('Network error while saving post.');

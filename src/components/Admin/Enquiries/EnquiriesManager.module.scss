@@ -1,0 +1,461 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+@keyframes shimmer {
+  0% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.statusTabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  padding: 0.25rem;
+  border-radius: $radius-sm;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  gap: 0.2rem;
+}
+
+.tabBtn {
+  padding: 0.44rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: $text-muted;
+  @include focus-ring;
+
+  &:hover {
+    color: $text-primary;
+  }
+
+  &.tabActive {
+    background: rgba($accent-teal, 0.14);
+    color: $accent-teal;
+  }
+}
+
+.searchBox {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $text-muted;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.6rem 0.85rem 0.6rem 2.3rem;
+  border-radius: $radius-sm;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  color: $text-primary;
+  font-size: 0.85rem;
+
+  &:focus {
+    outline: none;
+    border-color: $accent-teal;
+  }
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: $radius-sm;
+  background: rgba(#ef4444, 0.12);
+  border: 1px solid rgba(#ef4444, 0.38);
+  color: #fca5a5;
+  font-size: 0.88rem;
+}
+
+.retryBtn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgba(#ef4444, 0.45);
+  color: #fca5a5;
+  font-size: 0.78rem;
+}
+
+.skeletonBox {
+  height: 360px;
+  border-radius: $radius-lg;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.emptyState {
+  padding: 3.5rem 1.5rem;
+  border-radius: $radius-lg;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.emptyIcon {
+  color: $accent-purple;
+}
+
+.emptyTitle {
+  font-family: $font-display;
+  font-size: 1.15rem;
+  color: $text-primary;
+}
+
+.emptySub {
+  font-size: 0.88rem;
+  color: $text-muted;
+}
+
+.masterDetail {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 1.2rem;
+  align-items: start;
+
+  @include respond-down($bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.list {
+  list-style: none;
+  border-radius: $radius-lg;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  overflow: hidden;
+  max-height: 620px;
+  overflow-y: auto;
+}
+
+.listItem {
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid rgba(242, 242, 245, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: background-color 0.16s ease;
+  @include focus-ring;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  &.listItemActive {
+    background: rgba($accent-teal, 0.09);
+    border-left: 3px solid $accent-teal;
+  }
+}
+
+.itemTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.itemName {
+  font-weight: 600;
+  color: $text-primary;
+  font-size: 0.94rem;
+}
+
+.statusPill {
+  padding: 0.18rem 0.56rem;
+  border-radius: $radius-pill;
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  text-transform: capitalize;
+}
+
+.pillNew {
+  background: rgba($accent-teal, 0.16);
+  color: $accent-teal;
+}
+
+.pillContacted {
+  background: rgba($accent-purple, 0.18);
+  color: $accent-purple;
+}
+
+.pillClosed {
+  background: rgba(255, 255, 255, 0.08);
+  color: $text-muted;
+}
+
+.itemMeta {
+  font-size: 0.82rem;
+  color: $text-muted;
+}
+
+.itemDate {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $text-subtle;
+}
+
+.detailCard {
+  padding: 1.5rem;
+  border-radius: $radius-lg;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.detailHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid $border-subtle;
+}
+
+.detailName {
+  font-family: $font-display;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: $text-primary;
+  margin-bottom: 0.25rem;
+}
+
+.detailDate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: $font-mono;
+  font-size: 0.76rem;
+  color: $text-muted;
+}
+
+.deleteBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.88rem;
+  border-radius: $radius-sm;
+  border: 1px solid rgba(#ef4444, 0.4);
+  background: rgba(#ef4444, 0.1);
+  color: #fca5a5;
+  font-size: 0.82rem;
+  font-weight: 600;
+  @include focus-ring;
+
+  &:hover {
+    background: rgba(#ef4444, 0.2);
+    border-color: #ef4444;
+  }
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+
+  @include respond-down($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.metaBox {
+  padding: 0.85rem 1rem;
+  border-radius: $radius-sm;
+  background: $bg-primary;
+  border: 1px solid $border-subtle;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.metaLabel {
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $text-muted;
+}
+
+.metaValue {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.contactBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: $radius-sm;
+  background: rgba($accent-teal, 0.08);
+  border: 1px solid rgba($accent-teal, 0.28);
+}
+
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: $font-mono;
+  font-size: 0.86rem;
+  color: $accent-teal;
+  word-break: break-all;
+  @include focus-ring;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: 6px;
+  border: 1px solid rgba($accent-teal, 0.35);
+  font-size: 0.76rem;
+  color: $text-primary;
+  @include focus-ring;
+
+  &:hover {
+    background: rgba($accent-teal, 0.14);
+  }
+}
+
+.messageBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.messageText {
+  padding: 1rem;
+  border-radius: $radius-sm;
+  background: $bg-primary;
+  border: 1px solid $border-subtle;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: $text-primary;
+  white-space: pre-wrap;
+}
+
+.statusRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.statusBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.statusBtn {
+  padding: 0.48rem 0.95rem;
+  border-radius: $radius-pill;
+  border: 1px solid $border-subtle;
+  background: $bg-primary;
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  text-transform: capitalize;
+  color: $text-muted;
+  @include focus-ring;
+
+  &:hover:not(:disabled) {
+    color: $text-primary;
+    border-color: rgba($accent-teal, 0.4);
+  }
+
+  &.statusBtnActive {
+    background: rgba($accent-teal, 0.16);
+    border-color: $accent-teal;
+    color: $accent-teal;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.noteBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.noteInput {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border-radius: $radius-sm;
+  background: $bg-primary;
+  border: 1px solid $border-subtle;
+  color: $text-primary;
+  font-family: $font-sans;
+  font-size: 0.9rem;
+  resize: vertical;
+
+  &:focus {
+    outline: none;
+    border-color: $accent-teal;
+  }
+}
+
+.saveNoteBtn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.56rem 1rem;
+  border-radius: $radius-sm;
+  background: $accent-teal;
+  color: #071313;
+  font-size: 0.84rem;
+  font-weight: 700;
+  @include focus-ring;
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}

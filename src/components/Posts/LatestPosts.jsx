@@ -7,7 +7,7 @@ import SectionHeader from '@/components/common/SectionHeader';
 import PostCard from './PostCard';
 import styles from './LatestPosts.module.scss';
 
-export default function LatestPosts({ posts = [] }) {
+export default function LatestPosts({ posts = [], error = null }) {
   const trackRef = useRef(null);
   const dragStateRef = useRef({
     active: false,
@@ -148,9 +148,12 @@ export default function LatestPosts({ posts = [] }) {
                 <span className={styles.viewMoreIcon} aria-hidden="true">
                   <Newspaper size={22} />
                 </span>
-                <h3 className={styles.viewMoreTitle}>No Published Posts Yet</h3>
+                <h3 className={styles.viewMoreTitle}>
+                  {error ? 'Posts Temporarily Unavailable' : 'No Published Posts Yet'}
+                </h3>
                 <p className={styles.viewMoreDesc}>
-                  Published posts from your dashboard will appear here automatically.
+                  {error ||
+                    'Published posts from your dashboard will appear here automatically.'}
                 </p>
               </div>
             </div>

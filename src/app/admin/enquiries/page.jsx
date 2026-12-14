@@ -1,11 +1,5 @@
-import AdminSectionStub from '@/components/Admin/AdminSectionStub';
+import EnquiriesManager from '@/components/Admin/Enquiries/EnquiriesManager';
 
 export default function AdminEnquiriesPage() {
-  return (
-    <AdminSectionStub
-      phase="Upcoming: Phase 5"
-      title="Enquiries"
-      description="Review Hire Me submissions, filter and search, update status (New / Contacted / Closed), add private notes, and delete."
-    />
-  );
+  return <EnquiriesManager />;
 }

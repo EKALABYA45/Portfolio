@@ -1,4 +1,6 @@
 import { getAdminSession } from '@/lib/adminAuth';
+import { connectDB } from '@/lib/db';
+import Enquiry from '@/models/Enquiry';
 import AdminLockedGate from '@/components/Admin/AdminLockedGate';
 import AdminShell from '@/components/Admin/AdminShell';
 
@@ -19,5 +21,20 @@ export default async function AdminLayout({ children }) {
     return <AdminLockedGate />;
   }
 
-  return <AdminShell sessionExp={session.exp}>{children}</AdminShell>;
+  let newEnquiriesCount = 0;
+  try {
+    await connectDB();
+    newEnquiriesCount = await Enquiry.countDocuments({ status: 'new' });
+  } catch {
+    newEnquiriesCount = 0;
+  }
+
+  return (
+    <AdminShell
+      sessionExp={session.exp}
+      initialNewEnquiries={newEnquiriesCount}
+    >
+      {children}
+    </AdminShell>
+  );
 }

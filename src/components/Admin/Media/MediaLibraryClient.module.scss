@@ -1,0 +1,336 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+@keyframes shimmer {
+  0% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.leftControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1 1 360px;
+}
+
+.filterTabs {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: $radius-sm;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  gap: 0.2rem;
+}
+
+.tabBtn {
+  padding: 0.44rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: $text-muted;
+  @include focus-ring;
+
+  &:hover {
+    color: $text-primary;
+  }
+
+  &.tabActive {
+    background: rgba($accent-teal, 0.14);
+    color: $accent-teal;
+  }
+}
+
+.searchBox {
+  position: relative;
+  flex: 1 1 200px;
+  max-width: 300px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $text-muted;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.6rem 0.85rem 0.6rem 2.3rem;
+  border-radius: $radius-sm;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  color: $text-primary;
+  font-size: 0.85rem;
+
+  &:focus {
+    outline: none;
+    border-color: $accent-teal;
+  }
+}
+
+.uploadBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.64rem 1.05rem;
+  border-radius: $radius-sm;
+  background: $accent-teal;
+  color: #071313;
+  font-size: 0.86rem;
+  font-weight: 700;
+  @include focus-ring;
+
+  &:disabled {
+    opacity: 0.65;
+  }
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: $radius-sm;
+  background: rgba(#ef4444, 0.12);
+  border: 1px solid rgba(#ef4444, 0.38);
+  color: #fca5a5;
+  font-size: 0.88rem;
+}
+
+.retryBtn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgba(#ef4444, 0.45);
+  color: #fca5a5;
+  font-size: 0.78rem;
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.skeletonCard {
+  height: 280px;
+  border-radius: $radius-lg;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.emptyState {
+  padding: 3.5rem 1.5rem;
+  border-radius: $radius-lg;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.emptyIcon {
+  color: $accent-purple;
+}
+
+.emptyTitle {
+  font-family: $font-display;
+  font-size: 1.15rem;
+  color: $text-primary;
+}
+
+.emptySub {
+  font-size: 0.88rem;
+  color: $text-muted;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.1rem;
+}
+
+.card {
+  border-radius: $radius-lg;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.previewBox {
+  position: relative;
+  height: 175px;
+  background: #07070b;
+  border-bottom: 1px solid $border-subtle;
+}
+
+.mediaEl {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.typePill,
+.sizePill {
+  position: absolute;
+  top: 0.6rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: $radius-pill;
+  background: rgba(11, 11, 15, 0.85);
+  border: 1px solid $border-subtle;
+  font-family: $font-mono;
+  font-size: 0.68rem;
+  color: $text-primary;
+}
+
+.typePill {
+  left: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  text-transform: uppercase;
+}
+
+.sizePill {
+  right: 0.6rem;
+  color: $accent-teal;
+}
+
+.body {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.publicId {
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  color: $text-muted;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.usageWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.usageLabel {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.usageChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.usedChip {
+  max-width: 100%;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  background: rgba($accent-purple, 0.14);
+  border: 1px solid rgba($accent-purple, 0.32);
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  color: $accent-purple;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unusedChip {
+  width: fit-content;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  color: $text-muted;
+}
+
+.actions {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px solid $border-subtle;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.copyBtn,
+.deleteBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.52rem 0.7rem;
+  border-radius: $radius-sm;
+  font-size: 0.8rem;
+  font-weight: 600;
+  @include focus-ring;
+}
+
+.copyBtn {
+  border: 1px solid rgba($accent-teal, 0.34);
+  background: rgba($accent-teal, 0.1);
+  color: $accent-teal;
+
+  &:hover {
+    background: rgba($accent-teal, 0.18);
+  }
+}
+
+.deleteBtn {
+  border: 1px solid rgba(#ef4444, 0.38);
+  background: rgba(#ef4444, 0.1);
+  color: #fca5a5;
+
+  &:hover:not(:disabled) {
+    background: rgba(#ef4444, 0.2);
+    border-color: #ef4444;
+  }
+
+  &:disabled {
+    border-color: $border-subtle;
+    background: rgba(255, 255, 255, 0.04);
+    color: $text-muted;
+    cursor: not-allowed;
+  }
+}

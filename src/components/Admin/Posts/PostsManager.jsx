@@ -138,6 +138,7 @@ export default function PostsManager() {
           variant: 'info',
         });
       }
+      router.refresh();
     } catch {
       showToast({
         title: 'Network error',
@@ -182,6 +183,7 @@ export default function PostsManager() {
       }
 
       setConfirmDelete(null);
+      router.refresh();
       await fetchPosts();
     } catch (err) {
       showToast({
