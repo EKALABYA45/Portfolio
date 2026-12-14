@@ -8,7 +8,12 @@ import { scrollToTarget } from '@/lib/smoothScroll';
 import PasscodeModal from './PasscodeModal';
 import styles from './Footer.module.scss';
 
-export default function Footer() {
+export default function Footer({ settings = null }) {
+  const heroTitle = settings?.heroTitle || portfolioData.personal.title;
+  const email = settings?.email || portfolioData.personal.email;
+  const githubUrl = settings?.github || portfolioData.personal.github;
+  const linkedinUrl = settings?.linkedin || portfolioData.personal.linkedin;
+
   const router = useRouter();
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -46,20 +51,20 @@ export default function Footer() {
             </button>
             <div>
               <span className={styles.name}>{portfolioData.personal.name}</span>
-              <span className={styles.role}>{portfolioData.personal.title}</span>
+              <span className={styles.role}>{heroTitle}</span>
             </div>
           </div>
 
           <div className={styles.linksCol}>
             <a
-              href={`mailto:${portfolioData.personal.email}`}
+              href={`mailto:${email}`}
               className={styles.iconLink}
               aria-label="Send email"
             >
               <Mail size={17} />
             </a>
             <a
-              href={portfolioData.personal.github}
+              href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.iconLink}
@@ -68,7 +73,7 @@ export default function Footer() {
               <Github size={17} />
             </a>
             <a
-              href={portfolioData.personal.linkedin}
+              href={linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.iconLink}

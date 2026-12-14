@@ -40,7 +40,29 @@ function validateForm(values) {
   return errors;
 }
 
-export default function Contact() {
+export default function Contact({ settings = null }) {
+  const contactEmail = settings?.email || portfolioData.personal.email;
+  const linkedinUrl = settings?.linkedin || portfolioData.personal.linkedin;
+  const githubUrl = settings?.github || portfolioData.personal.github;
+
+  const linkedinHandle = (() => {
+    try {
+      const path = new URL(linkedinUrl).pathname.replace(/\/$/, '');
+      return path || '/in/ekalabyameher';
+    } catch {
+      return '/in/ekalabyameher';
+    }
+  })();
+
+  const githubHandle = (() => {
+    try {
+      const segment = new URL(githubUrl).pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
+      return segment ? `@${segment}` : '@EKALABYA45';
+    } catch {
+      return '@EKALABYA45';
+    }
+  })();
+
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
@@ -57,7 +79,7 @@ export default function Contact() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(portfolioData.personal.email);
+      await navigator.clipboard.writeText(contactEmail);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
@@ -78,7 +100,7 @@ export default function Contact() {
       `Hi Ekalabya,\n\nFrom: ${form.name.trim()} (${form.email.trim()})\n\n${form.message.trim()}`
     );
 
-    window.location.href = `mailto:${portfolioData.personal.email}?subject=${mailSubject}&body=${mailBody}`;
+    window.location.href = `mailto:${contactEmail}?subject=${mailSubject}&body=${mailBody}`;
     setSubmitted(true);
     setForm(INITIAL_FORM);
   };
@@ -98,11 +120,11 @@ export default function Contact() {
             <div className={styles.channelCard}>
               <span className={styles.channelLabel}>Direct Email</span>
               <a
-                href={`mailto:${portfolioData.personal.email}`}
+                href={`mailto:${contactEmail}`}
                 className={styles.emailLink}
               >
                 <Mail size={18} aria-hidden="true" />
-                <span>{portfolioData.personal.email}</span>
+                <span>{contactEmail}</span>
               </a>
 
               <button
@@ -117,7 +139,7 @@ export default function Contact() {
 
             <div className={styles.socialGrid}>
               <a
-                href={portfolioData.personal.linkedin}
+                href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialCard}
@@ -125,12 +147,12 @@ export default function Contact() {
                 <Linkedin size={20} className={styles.socialIcon} aria-hidden="true" />
                 <div>
                   <span className={styles.socialTitle}>LinkedIn</span>
-                  <span className={styles.socialSub}>/in/ekalabyameher</span>
+                  <span className={styles.socialSub}>{linkedinHandle}</span>
                 </div>
               </a>
 
               <a
-                href={portfolioData.personal.github}
+                href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialCard}
@@ -138,7 +160,7 @@ export default function Contact() {
                 <Github size={20} className={styles.socialIcon} aria-hidden="true" />
                 <div>
                   <span className={styles.socialTitle}>GitHub</span>
-                  <span className={styles.socialSub}>@EKALABYA45</span>
+                  <span className={styles.socialSub}>{githubHandle}</span>
                 </div>
               </a>
             </div>

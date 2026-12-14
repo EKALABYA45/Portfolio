@@ -15,7 +15,11 @@ const HeroCanvas = dynamic(() => import('./HeroCanvas'), {
   ssr: false,
 });
 
-export default function Hero({ hasHeroPhoto = false }) {
+export default function Hero({ hasHeroPhoto = false, settings = null }) {
+  const heroTitle = settings?.heroTitle || portfolioData.personal.title;
+  const heroIntro = settings?.heroIntro || portfolioData.personal.heroIntro;
+  const githubUrl = settings?.github || portfolioData.personal.github;
+  const linkedinUrl = settings?.linkedin || portfolioData.personal.linkedin;
   const heroRef = useRef(null);
   const fogRef = useRef(null);
   const bigTextScrollRef = useRef(null);
@@ -263,11 +267,11 @@ export default function Hero({ hasHeroPhoto = false }) {
             </h1>
 
             <p className={styles.title}>
-              {portfolioData.personal.title}
+              {heroTitle}
             </p>
 
             <p className={styles.intro}>
-              {portfolioData.personal.heroIntro}
+              {heroIntro}
             </p>
           </div>
 
@@ -294,7 +298,7 @@ export default function Hero({ hasHeroPhoto = false }) {
 
             <div className={styles.metaBar}>
               <a
-                href={portfolioData.personal.github}
+                href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialLink}
@@ -305,7 +309,7 @@ export default function Hero({ hasHeroPhoto = false }) {
               </a>
               <span className={styles.metaDivider} aria-hidden="true" />
               <a
-                href={portfolioData.personal.linkedin}
+                href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialLink}

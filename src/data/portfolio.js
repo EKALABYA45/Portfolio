@@ -50,8 +50,6 @@ export const portfolioData = {
   summary:
     'MCA student at IGIT Sarang with practical experience in full-stack web development, cloud computing and application development. BCA from GIET University with 9.22 CGPA. Experienced in responsive web apps, REST APIs, serverless applications and database-driven systems. Winner of the Agentic AI Hackathon 2025.',
 
-  aboutBadges: ['9.22 CGPA', 'Hackathon Winner 2025', 'MCA @ IGIT'],
-
   aboutInterests: [
     'Full-Stack Web Architecture',
     'Serverless & Cloud Computing (AWS)',

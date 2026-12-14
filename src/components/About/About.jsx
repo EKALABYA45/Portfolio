@@ -12,7 +12,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 const INTEREST_ICONS = [Code2, Cloud, Cpu];
 
-export default function About({ hasAboutPhoto = false }) {
+export default function About({ hasAboutPhoto = false, settings = null }) {
+  const aboutSummary = settings?.aboutSummary || portfolioData.summary;
+  const aboutJourney =
+    settings?.aboutJourney ||
+    'Starting with strong computer science foundations during my BCA at GIET University (9.22 CGPA), I progressed into serverless Python and AWS development during my Industry Exposure Program at Hebbale Academy, won the Agentic AI Hackathon 2025 with a multi-agent automation system, and am now pursuing my MCA at IGIT Sarang.';
   const sectionRef = useRef(null);
   const frameWrapRef = useRef(null);
   const tiltCardRef = useRef(null);
@@ -97,14 +101,9 @@ export default function About({ hasAboutPhoto = false }) {
               title="Engineering reliable applications from cloud backends to modern interfaces."
             />
 
-            <p className={styles.lead}>{portfolioData.summary}</p>
+            <p className={styles.lead}>{aboutSummary}</p>
 
-            <p className={styles.journey}>
-              Starting with strong computer science foundations during my BCA at GIET University
-              (9.22 CGPA), I progressed into serverless Python and AWS development during my Industry
-              Exposure Program at Hebbale Academy, won the Agentic AI Hackathon 2025 with a
-              multi-agent automation system, and am now pursuing my MCA at IGIT Sarang.
-            </p>
+            <p className={styles.journey}>{aboutJourney}</p>
 
             <div className={styles.interestGrid}>
               {portfolioData.aboutInterests.map((interest, idx) => {

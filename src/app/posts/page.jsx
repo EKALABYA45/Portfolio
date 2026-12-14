@@ -5,6 +5,7 @@ import Footer from '@/components/Footer/Footer';
 import PostsDirectory from '@/components/Posts/PostsDirectory';
 import { portfolioData } from '@/data/portfolio';
 import { getPublicPosts } from '@/lib/postsRepository';
+import { getPublicSiteSettings } from '@/lib/settingsRepository';
 import styles from './page.module.scss';
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +17,10 @@ export const metadata = {
 };
 
 export default async function PostsPage() {
-  const { posts, error } = await getPublicPosts({ limit: 100 });
+  const [{ posts, error }, { settings }] = await Promise.all([
+    getPublicPosts({ limit: 100 }),
+    getPublicSiteSettings(),
+  ]);
 
   return (
     <>
@@ -44,7 +48,7 @@ export default async function PostsPage() {
           <PostsDirectory posts={posts} />
         </div>
       </main>
-      <Footer />
+      <Footer settings={settings} />
     </>
   );
 }

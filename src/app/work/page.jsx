@@ -5,6 +5,7 @@ import Footer from '@/components/Footer/Footer';
 import ProjectCard from '@/components/Projects/ProjectCard';
 import { portfolioData } from '@/data/portfolio';
 import { getPublicProjects } from '@/lib/projectsRepository';
+import { getPublicSiteSettings } from '@/lib/settingsRepository';
 import styles from './page.module.scss';
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +17,10 @@ export const metadata = {
 };
 
 export default async function WorkPage() {
-  const { allProjects, error } = await getPublicProjects();
+  const [{ allProjects, error }, { settings }] = await Promise.all([
+    getPublicProjects(),
+    getPublicSiteSettings(),
+  ]);
 
   return (
     <>
@@ -60,7 +64,7 @@ export default async function WorkPage() {
           )}
         </div>
       </main>
-      <Footer />
+      <Footer settings={settings} />
     </>
   );
 }

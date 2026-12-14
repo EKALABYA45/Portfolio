@@ -56,7 +56,11 @@ function validateClientFields(values) {
   return errors;
 }
 
-export default function HireMe() {
+export default function HireMe({ settings = null }) {
+  const isAvailable =
+    typeof settings?.availableForFreelance === 'boolean'
+      ? settings.availableForFreelance
+      : true;
   const [form, setForm] = useState(INITIAL_ENQUIRY);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -118,9 +122,26 @@ export default function HireMe() {
   return (
     <section id="hire" className={styles.section}>
       <div className="container">
+        <div className={styles.availabilityRow}>
+          <span
+            className={`${styles.availabilityBadge} ${
+              isAvailable ? styles.available : styles.unavailable
+            }`}
+          >
+            <span className={styles.statusDot} aria-hidden="true" />
+            {isAvailable
+              ? 'Available for freelance & contract builds'
+              : 'Currently booked — open for upcoming project enquiries'}
+          </span>
+        </div>
+
         <SectionHeader
           eyebrow="05B / Hire Me"
-          title="Available for freelance builds and custom web development."
+          title={
+            isAvailable
+              ? 'Available for freelance builds and custom web development.'
+              : 'Custom web builds & project enquiries.'
+          }
           subtitle="Clear scope, clean architecture, and reliable delivery across business websites, portfolios, and full-stack web apps."
         />
 

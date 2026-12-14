@@ -7,6 +7,7 @@ import PostMediaGallery from '@/components/Posts/PostMediaGallery';
 import SharePostButton from '@/components/Posts/SharePostButton';
 import { portfolioData } from '@/data/portfolio';
 import { getPublicPostBySlug } from '@/lib/postsRepository';
+import { getPublicSiteSettings } from '@/lib/settingsRepository';
 import styles from './page.module.scss';
 
 export const dynamic = 'force-dynamic';
@@ -25,7 +26,10 @@ export async function generateMetadata({ params }) {
 
 export default async function PostDetailPage({ params }) {
   const { slug } = await params;
-  const { post } = await getPublicPostBySlug(slug);
+  const [{ post }, { settings }] = await Promise.all([
+    getPublicPostBySlug(slug),
+    getPublicSiteSettings(),
+  ]);
 
   if (!post) {
     notFound();
@@ -101,7 +105,7 @@ export default async function PostDetailPage({ params }) {
           </div>
         </article>
       </main>
-      <Footer />
+      <Footer settings={settings} />
     </>
   );
 }
