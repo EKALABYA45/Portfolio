@@ -1,0 +1,373 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 165;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(5, 5, 8, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.modal {
+  width: 100%;
+  max-width: 680px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: $radius-lg;
+  background: $bg-surface;
+  border: 1px solid $border-subtle;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.4rem;
+  border-bottom: 1px solid $border-subtle;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.closeBtn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: $text-muted;
+  @include focus-ring;
+
+  &:hover:not(:disabled) {
+    color: $text-primary;
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.form {
+  padding: 1.4rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.78rem 0.95rem;
+  border-radius: $radius-sm;
+  background: rgba(#ef4444, 0.12);
+  border: 1px solid rgba(#ef4444, 0.38);
+  color: #fca5a5;
+  font-size: 0.86rem;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.95rem;
+
+  @include respond-down($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: $radius-sm;
+  background: $bg-primary;
+  border: 1px solid $border-subtle;
+  color: $text-primary;
+  font-family: $font-sans;
+  font-size: 0.9rem;
+
+  &:focus {
+    outline: none;
+    border-color: $accent-teal;
+    box-shadow: 0 0 0 3px rgba($accent-teal, 0.14);
+  }
+}
+
+.monoInput {
+  font-family: $font-mono;
+  font-size: 0.82rem;
+  color: $accent-teal;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.select option {
+  background: $bg-surface;
+  color: $text-primary;
+}
+
+.tagRow {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.addChipBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 0.85rem;
+  border-radius: $radius-sm;
+  background: rgba($accent-teal, 0.14);
+  border: 1px solid rgba($accent-teal, 0.36);
+  color: $accent-teal;
+  font-size: 0.82rem;
+  font-weight: 600;
+  @include focus-ring;
+
+  &:hover {
+    background: rgba($accent-teal, 0.22);
+  }
+}
+
+.chipList {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: $radius-pill;
+  background: rgba($accent-purple, 0.14);
+  border: 1px solid rgba($accent-purple, 0.32);
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  color: $text-primary;
+
+  button {
+    display: grid;
+    place-items: center;
+    color: $text-muted;
+
+    &:hover {
+      color: #ef4444;
+    }
+  }
+}
+
+.checkboxWrap {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 0.5rem;
+}
+
+.checkboxLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: $text-primary;
+  cursor: pointer;
+
+  input {
+    accent-color: $accent-purple;
+    width: 16px;
+    height: 16px;
+  }
+
+  svg {
+    color: $accent-purple;
+  }
+}
+
+.thumbLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.removeThumbBtn {
+  font-size: 0.78rem;
+  color: #fca5a5;
+  @include focus-ring;
+
+  &:hover {
+    color: #ef4444;
+  }
+}
+
+.uploadBox {
+  width: 100%;
+  padding: 1.5rem 1rem;
+  border-radius: $radius-md;
+  border: 1.5px dashed rgba(242, 242, 245, 0.18);
+  background: $bg-primary;
+  color: $text-muted;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  @include focus-ring;
+
+  &:hover {
+    border-color: $accent-teal;
+    color: $text-primary;
+  }
+}
+
+.uploadIcon {
+  color: $accent-teal;
+}
+
+.thumbPreviewWrap {
+  position: relative;
+  height: 170px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: 1px solid $border-subtle;
+  background: $bg-primary;
+}
+
+.thumbPreviewImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.uploadOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 11, 15, 0.82);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1.25rem;
+}
+
+.progressTrack {
+  width: 100%;
+  max-width: 260px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: $accent-teal;
+  transition: width 0.15s ease;
+}
+
+.progressText {
+  font-family: $font-mono;
+  font-size: 0.76rem;
+  color: $text-primary;
+}
+
+.cancelUpBtn {
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(#ef4444, 0.45);
+  color: #fca5a5;
+  font-size: 0.74rem;
+}
+
+.uploadErrRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  background: rgba(#ef4444, 0.12);
+  color: #fca5a5;
+  font-size: 0.78rem;
+}
+
+.retryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: 6px;
+  background: rgba($accent-teal, 0.16);
+  color: $accent-teal;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid $border-subtle;
+}
+
+.cancelBtn,
+.saveBtn {
+  padding: 0.68rem 1.15rem;
+  border-radius: $radius-sm;
+  font-size: 0.88rem;
+  font-weight: 600;
+  @include focus-ring;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.cancelBtn {
+  border: 1px solid $border-subtle;
+  color: $text-muted;
+
+  &:hover:not(:disabled) {
+    color: $text-primary;
+  }
+}
+
+.saveBtn {
+  background: $accent-teal;
+  color: #071313;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+}

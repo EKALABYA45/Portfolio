@@ -1,23 +1,8 @@
 import { connectDB } from './db.js';
 import Project from '../models/Project.js';
 import { portfolioData } from '../data/portfolio.js';
-
-function serializeProject(doc) {
-  return {
-    id: String(doc._id),
-    slug: doc.slug,
-    title: doc.title,
-    description: doc.description,
-    tech: Array.isArray(doc.tech) ? doc.tech : [],
-    githubUrl: doc.githubUrl || '',
-    liveUrl: doc.liveUrl || '',
-    imageUrl: doc.imageUrl || '',
-    imagePublicId: doc.imagePublicId || '',
-    featured: Boolean(doc.featured),
-    order: typeof doc.order === 'number' ? doc.order : 0,
-    accent: doc.accent === 'purple' ? 'purple' : 'teal',
-  };
-}
+import { serializeProject } from './projectsValidation.js';
+import { optimizeCloudinaryUrl } from './postsRepository.js';
 
 export function getSeedProjectPayloads() {
   const combined = [
@@ -40,10 +25,6 @@ export function getSeedProjectPayloads() {
   }));
 }
 
-/**
- * Seeds existing projects into MongoDB using slug-based upserts ($setOnInsert)
- * so repeated runs never create duplicates and never overwrite later admin edits.
- */
 export async function seedProjectsIfEmpty({ forceCheck = false } = {}) {
   await connectDB();
 
@@ -80,7 +61,16 @@ export async function getPublicProjects() {
       .sort({ order: 1, createdAt: 1 })
       .lean();
 
-    const allProjects = docs.map(serializeProject);
+    const allProjects = docs.map((doc) => {
+      const serialized = serializeProject(doc);
+      return {
+        ...serialized,
+        imageUrl: serialized.imageUrl
+          ? optimizeCloudinaryUrl(serialized.imageUrl, { type: 'photo', width: 900 })
+          : '',
+      };
+    });
+
     const featuredOnly = allProjects.filter((p) => p.featured);
     const featuredProjects =
       featuredOnly.length > 0 ? featuredOnly : allProjects.slice(0, 3);
