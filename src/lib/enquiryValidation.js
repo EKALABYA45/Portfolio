@@ -25,8 +25,19 @@ export function detectContactLink(contact) {
 export function validateEnquiryPayload(raw) {
   const name = typeof raw?.name === 'string' ? raw.name.trim() : '';
   const contact = typeof raw?.contact === 'string' ? raw.contact.trim() : '';
-  const type = typeof raw?.type === 'string' ? raw.type.trim() : '';
-  const budget = typeof raw?.budget === 'string' ? raw.budget.trim() : '';
+  const mode = raw?.mode === 'hello' || raw?.type === 'Just say hello' ? 'hello' : 'website';
+  const type =
+    mode === 'hello'
+      ? 'Just say hello'
+      : typeof raw?.type === 'string'
+      ? raw.type.trim()
+      : '';
+  const budget =
+    mode === 'hello'
+      ? 'General Message'
+      : typeof raw?.budget === 'string'
+      ? raw.budget.trim()
+      : '';
   const message = typeof raw?.message === 'string' ? raw.message.trim() : '';
 
   if (!name || name.length < 2 || name.length > 120) {
@@ -38,16 +49,19 @@ export function validateEnquiryPayload(raw) {
       error: 'Please enter a valid email address or phone number.',
     };
   }
-  if (!type || type.length < 2 || type.length > 100) {
+  if (mode === 'website' && (!type || type.length < 2 || type.length > 100)) {
     return { valid: false, error: 'Please select a website type.' };
   }
-  if (!budget || budget.length < 2 || budget.length > 100) {
+  if (mode === 'website' && (!budget || budget.length < 2 || budget.length > 100)) {
     return { valid: false, error: 'Please select a budget range.' };
   }
   if (!message || message.length < 10 || message.length > 3000) {
     return {
       valid: false,
-      error: 'Please provide project details (10–3000 characters).',
+      error:
+        mode === 'hello'
+          ? 'Please write a brief message (10–3000 characters).'
+          : 'Please provide project details (10–3000 characters).',
     };
   }
 

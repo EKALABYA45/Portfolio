@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, Pin } from 'lucide-react';
 import Navbar from '@/components/Navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
+import PublicAtmosphere from '@/components/common/PublicAtmosphere';
 import PostMediaGallery from '@/components/Posts/PostMediaGallery';
 import SharePostButton from '@/components/Posts/SharePostButton';
 import { portfolioData } from '@/data/portfolio';
@@ -53,6 +54,7 @@ export default async function PostDetailPage({ params }) {
   return (
     <>
       <Navbar />
+      <PublicAtmosphere />
       <main id="main-content" className={styles.page}>
         <article className="container">
           <div className={styles.inner}>

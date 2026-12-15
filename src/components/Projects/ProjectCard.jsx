@@ -40,6 +40,10 @@ export default function ProjectCard({ project, indexLabel }) {
       data-cursor="interactive"
     >
       <div className={styles.cardGlow} aria-hidden="true" />
+      <div className={styles.halftoneOverlay} aria-hidden="true" />
+      <span className={styles.thwipBurst} aria-hidden="true">
+        THWIP!
+      </span>
 
       <div className={styles.mediaArea} data-accent={accent}>
         {hasImage ? (

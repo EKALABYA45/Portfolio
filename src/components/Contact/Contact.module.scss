@@ -3,9 +3,149 @@
 
 .contact {
   position: relative;
-  padding-block: clamp(5rem, 10vw, 8.5rem);
-  background: $bg-primary;
-  border-top: 1px solid $border-subtle;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  background: linear-gradient(
+    180deg,
+    $bg-primary 0%,
+    rgba(20, 20, 27, 0.56) 50%,
+    $bg-primary 100%
+  );
+}
+
+.innerContainer {
+  position: relative;
+  z-index: 1;
+}
+
+.availabilityRow {
+  margin-bottom: 1rem;
+}
+
+.availabilityBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: $radius-pill;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid $border-subtle;
+  background: rgba($bg-surface, 0.7);
+  color: $text-muted;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $text-muted;
+}
+
+.available {
+  border-color: rgba($accent-teal, 0.35);
+  background: rgba($accent-teal, 0.08);
+  color: $accent-teal;
+
+  .statusDot {
+    background: $accent-teal;
+    box-shadow: 0 0 8px rgba($accent-teal, 0.65);
+  }
+}
+
+.unavailable {
+  border-color: rgba($accent-purple, 0.32);
+  background: rgba($accent-purple, 0.08);
+  color: $text-primary;
+
+  .statusDot {
+    background: $accent-purple;
+  }
+}
+
+.servicesStrip {
+  padding: 1.25rem 1.45rem;
+  border-radius: $radius-lg;
+  @include glass-surface(0.7, 14px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.serviceChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.serviceChip {
+  padding: 0.3rem 0.7rem;
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border-subtle;
+  font-size: 0.8rem;
+  color: $text-primary;
+}
+
+.modeSwitch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  padding: 0.35rem;
+  border-radius: $radius-pill;
+  background: rgba(11, 11, 15, 0.72);
+  border: 1px solid $border-subtle;
+
+  @include respond-down($bp-sm) {
+    grid-template-columns: 1fr;
+    border-radius: $radius-md;
+  }
+}
+
+.modeTab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1rem;
+  border-radius: $radius-pill;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $text-muted;
+  transition: all 0.2s ease;
+  @include focus-ring;
+
+  &:hover {
+    color: $text-primary;
+  }
+
+  &.modeTabActive {
+    background: linear-gradient(135deg, rgba($accent-teal, 0.2), rgba($accent-purple, 0.22));
+    border: 1px solid rgba($accent-teal, 0.45);
+    color: $text-primary;
+    box-shadow: 0 4px 18px rgba($accent-teal, 0.14);
+  }
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.78rem 0.95rem;
+  border-radius: $radius-sm;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fecaca;
+  font-size: 0.85rem;
 }
 
 .grid {

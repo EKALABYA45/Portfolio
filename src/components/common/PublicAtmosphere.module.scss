@@ -1,0 +1,112 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.atmosphereRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 32;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rightVerticalWord {
+  position: fixed;
+  right: 10px;
+  top: 22vh;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(242, 242, 245, 0.24);
+  opacity: 0.12;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform;
+
+  @include respond-down($bp-lg) {
+    display: none;
+  }
+}
+
+.roamingSpider {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 0.86;
+  filter: drop-shadow(0 0 8px rgba($accent-teal, 0.4));
+  transition: opacity 0.2s ease, filter 0.2s ease;
+
+  &:hover {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba($accent-purple, 0.65));
+  }
+
+  &.fleeing {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+}
+
+.plusOne {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: $accent-teal;
+  text-shadow: 0 0 12px rgba($accent-teal, 0.7);
+  pointer-events: none;
+  animation: floatPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes floatPop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -60%) scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -220%) scale(1.18);
+  }
+}
+
+.caughtPill {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: $radius-pill;
+  background: rgba($bg-surface, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba($accent-teal, 0.35);
+  font-family: $font-mono;
+  font-size: 12px;
+  line-height: 1.2;
+  color: $text-primary;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.caughtDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $accent-teal;
+  box-shadow: 0 0 8px $accent-teal;
+}

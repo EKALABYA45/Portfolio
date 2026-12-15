@@ -35,16 +35,7 @@ export const portfolioData = {
     { label: 'Posts', href: '/posts' },
     { label: 'Journey', href: '#timeline' },
     { label: 'Awards', href: '#achievements' },
-    { label: 'Hire Me', href: '#hire' },
-    { label: 'Contact', href: '#contact' },
-  ],
-
-  heroTechOrbit: [
-    { id: 'react', label: 'React', color: '#2DD4BF' },
-    { id: 'nextjs', label: 'Next.js', color: '#F2F2F5' },
-    { id: 'python', label: 'Python', color: '#8B5CF6' },
-    { id: 'aws', label: 'AWS', color: '#2DD4BF' },
-    { id: 'nodejs', label: 'Node.js', color: '#8B5CF6' },
+    { label: "Let's Talk", href: '#contact' },
   ],
 
   summary:

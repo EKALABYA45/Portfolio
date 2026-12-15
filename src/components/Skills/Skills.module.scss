@@ -3,9 +3,18 @@
 
 .skills {
   position: relative;
-  padding-block: clamp(5rem, 10vw, 8.5rem);
-  background: $bg-primary;
-  border-top: 1px solid $border-subtle;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  background: linear-gradient(
+    180deg,
+    $bg-primary 0%,
+    rgba(20, 20, 27, 0.52) 50%,
+    $bg-primary 100%
+  );
+}
+
+.innerContainer {
+  position: relative;
+  z-index: 1;
 }
 
 .filterBar {
@@ -67,6 +76,10 @@
     rgba($accent-teal, 0.05) 45%,
     transparent 75%
   );
+
+  @include respond-down($bp-md) {
+    display: none;
+  }
 }
 
 .visualizerHeader {
@@ -106,15 +119,19 @@
   pointer-events: none;
 }
 
-.linkLine {
-  stroke: rgba(242, 242, 245, 0.07);
+.hubLine {
+  stroke: rgba(226, 232, 240, 0.08);
   stroke-width: 0.35;
-  stroke-dasharray: 1.5 1.5;
-  transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+.linkLine {
+  stroke: rgba(242, 242, 245, 0.09);
+  stroke-width: 0.4;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease;
 
   &.linkActive {
-    stroke: rgba($accent-teal, 0.42);
-    stroke-width: 0.5;
+    stroke: rgba($accent-teal, 0.48);
+    stroke-width: 0.65;
   }
 }
 
@@ -131,12 +148,20 @@
   font-weight: 600;
   color: $text-primary;
   white-space: nowrap;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
   transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    opacity 0.25s ease,
-    box-shadow 0.25s ease;
+    border-color 0.2s ease,
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
   @include focus-ring;
+
+  &.visNodeDragging {
+    cursor: grabbing;
+    z-index: 4;
+    box-shadow: 0 0 26px rgba($accent-purple, 0.4);
+  }
 
   &[data-accent='teal'] {
     border-color: rgba($accent-teal, 0.36);

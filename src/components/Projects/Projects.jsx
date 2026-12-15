@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ChevronLeft, ChevronRight, ArrowUpRight, FolderGit2 } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import SectionHeader from '@/components/common/SectionHeader';
+import SectionAtmosphere from '@/components/common/SectionAtmosphere';
 import ProjectCard from './ProjectCard';
 import styles from './Projects.module.scss';
 
@@ -102,7 +103,8 @@ export default function Projects({ projects, totalCount: totalCountProp }) {
 
   return (
     <section id="projects" className={styles.projects}>
-      <div className="container">
+      <SectionAtmosphere variant="left" />
+      <div className={`container ${styles.innerContainer}`}>
         <div className={styles.topRow}>
           <SectionHeader
             eyebrow="03 / Selected Work"

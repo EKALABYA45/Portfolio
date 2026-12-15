@@ -8,9 +8,10 @@ import Projects from '@/components/Projects/Projects';
 import LatestPosts from '@/components/Posts/LatestPosts';
 import Timeline from '@/components/Timeline/Timeline';
 import Achievements from '@/components/Achievements/Achievements';
-import HireMe from '@/components/HireMe/HireMe';
 import Contact from '@/components/Contact/Contact';
 import Footer from '@/components/Footer/Footer';
+import MarqueeStrip from '@/components/common/MarqueeStrip';
+import PublicAtmosphere from '@/components/common/PublicAtmosphere';
 import { getPublicProjects } from '@/lib/projectsRepository';
 import { getPublicPosts } from '@/lib/postsRepository';
 import { getPublicSiteSettings } from '@/lib/settingsRepository';
@@ -36,15 +37,28 @@ export default async function HomePage() {
   return (
     <>
       <Navbar />
+      <PublicAtmosphere />
       <main id="main-content" className={styles.main}>
         <Hero hasHeroPhoto={hasHeroPhoto} settings={settings} />
         <About hasAboutPhoto={hasAboutPhoto} settings={settings} />
+        <MarqueeStrip tilt="left" accent="teal" />
         <Skills />
         <Projects projects={featuredProjects} totalCount={totalCount} />
+        <MarqueeStrip
+          tilt="right"
+          accent="purple"
+          items={[
+            'AGENTIC AI HACKATHON WINNER',
+            'AWS SERVERLESS',
+            'NEXT.JS APP ROUTER',
+            'POSTGRESQL & MONGODB',
+            'OPEN TO FREELANCE',
+            'MCA @ IGIT SARANG',
+          ]}
+        />
         <LatestPosts posts={posts} error={postsError} />
         <Timeline />
         <Achievements />
-        <HireMe settings={settings} />
         <Contact settings={settings} />
       </main>
       <Footer settings={settings} />

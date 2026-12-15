@@ -4,8 +4,17 @@
 .section {
   position: relative;
   padding-block: clamp(4.5rem, 8.5vw, 7.5rem);
-  background: $bg-primary;
-  border-top: 1px solid $border-subtle;
+  background: linear-gradient(
+    180deg,
+    $bg-primary 0%,
+    rgba(20, 20, 27, 0.48) 50%,
+    $bg-primary 100%
+  );
+}
+
+.innerContainer {
+  position: relative;
+  z-index: 1;
 }
 
 .topRow {

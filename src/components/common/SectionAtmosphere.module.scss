@@ -1,0 +1,145 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.webSwingLine {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba($accent-teal, 0.65) 35%,
+    rgba(226, 232, 240, 0.78) 55%,
+    rgba($accent-purple, 0.55) 78%,
+    transparent 100%
+  );
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+
+  &.shot {
+    transform: scaleX(1);
+    opacity: 0.42;
+  }
+}
+
+.ambientGlow {
+  position: absolute;
+  width: min(44vw, 540px);
+  height: min(44vw, 540px);
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  animation: driftGlow 18s ease-in-out infinite alternate;
+}
+
+.glowLeft {
+  top: 10%;
+  left: -12%;
+  background: radial-gradient(circle, rgba($accent-teal, 0.1) 0%, transparent 70%);
+}
+
+.glowRight {
+  top: 12%;
+  right: -12%;
+  background: radial-gradient(circle, rgba($accent-purple, 0.11) 0%, transparent 70%);
+}
+
+@keyframes driftGlow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(32px, 24px, 0) scale(1.08);
+  }
+}
+
+.cornerWeb {
+  position: absolute;
+  top: 0;
+  width: clamp(110px, 16vw, 190px);
+  height: clamp(110px, 16vw, 190px);
+  opacity: 0.8;
+}
+
+.cornerLeft {
+  left: 0;
+}
+
+.cornerRight {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.hangingThread {
+  position: absolute;
+  top: 0;
+  height: clamp(110px, 20vh, 195px);
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(226, 232, 240, 0.24) 0%,
+    rgba($accent-teal, 0.22) 70%,
+    transparent 100%
+  );
+
+  @include respond-down($bp-md) {
+    display: none;
+  }
+}
+
+.threadRight {
+  right: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.threadLeft {
+  left: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.dewDot,
+.dewDotPurple,
+.dewTip {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+}
+
+.dewDot {
+  width: 4px;
+  height: 4px;
+  background: $accent-teal;
+  box-shadow: 0 0 8px rgba($accent-teal, 0.7);
+}
+
+.dewDotPurple {
+  width: 4px;
+  height: 4px;
+  background: $accent-purple;
+  box-shadow: 0 0 8px rgba($accent-purple, 0.7);
+}
+
+.dewTip {
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  background: rgba(226, 232, 240, 0.7);
+  box-shadow: 0 0 10px rgba($accent-teal, 0.65);
+}
+
+@include reduced-motion {
+  .ambientGlow {
+    animation: none;
+  }
+}

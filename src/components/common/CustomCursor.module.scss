@@ -4,7 +4,20 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: $z-cursor;
+  z-index: 9999;
+
+  @media (hover: none), (pointer: coarse) {
+    display: none !important;
+  }
+}
+
+.trailSvg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba($accent-teal, 0.55));
 }
 
 .cursorDot {
@@ -15,39 +28,129 @@
   height: 6px;
   border-radius: 50%;
   background: $accent-teal;
+  box-shadow: 0 0 10px rgba($accent-teal, 0.9), 0 0 18px rgba($accent-teal, 0.55);
   opacity: 0;
-  transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease, opacity 0.25s ease;
+  pointer-events: none;
+  transition:
+    width 0.18s ease,
+    height 0.18s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.18s ease;
   will-change: transform;
 
-  &[data-active='true'] {
-    width: 8px;
-    height: 8px;
-    background: $text-primary;
+  &[data-mode='interactive'] {
+    width: 7px;
+    height: 7px;
+    background: $accent-purple;
+    box-shadow: 0 0 12px rgba($accent-purple, 0.95);
+  }
+
+  &[data-mode='target'] {
+    width: 5px;
+    height: 5px;
+    background: #e11d48;
+    box-shadow: 0 0 10px rgba(225, 29, 72, 0.9);
+  }
+
+  &[data-pressed='true'] {
+    width: 4px;
+    height: 4px;
   }
 }
 
-.cursorRing {
+.cursorWebRing {
   position: fixed;
   top: 0;
   left: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid rgba($accent-teal, 0.48);
-  background: rgba($accent-teal, 0.03);
+  width: 36px;
+  height: 36px;
+  color: rgba($accent-teal, 0.78);
   opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba($accent-teal, 0.35));
   transition:
-    width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease,
-    background-color 0.25s ease,
-    opacity 0.25s ease;
+    width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease,
+    filter 0.2s ease,
+    opacity 0.18s ease;
   will-change: transform;
 
-  &[data-active='true'] {
-    width: 48px;
-    height: 48px;
-    border-color: rgba($accent-purple, 0.72);
-    background: rgba($accent-purple, 0.08);
+  &[data-mode='interactive'] {
+    width: 50px;
+    height: 50px;
+    color: rgba($accent-purple, 0.92);
+    filter: drop-shadow(0 0 14px rgba($accent-purple, 0.55));
+  }
+
+  &[data-mode='target'] {
+    width: 42px;
+    height: 42px;
+    color: $accent-teal;
+    filter: drop-shadow(0 0 12px rgba(225, 29, 72, 0.5));
+
+    .webSvg {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    .targetSvg {
+      opacity: 1;
+      transform: scale(1) rotate(45deg);
+    }
+  }
+
+  &[data-pressed='true'] {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.webSvg,
+.targetSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.18s ease, transform 0.22s ease;
+}
+
+.targetSvg {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.clickRipple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  color: $accent-teal;
+  transform: translate(-50%, -50%) scale(0.35);
+  opacity: 0;
+  pointer-events: none;
+
+  &.rippleActive {
+    animation: webRipplePop 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes webRipplePop {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.65) rotate(24deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trailSvg,
+  .clickRipple {
+    display: none;
   }
 }

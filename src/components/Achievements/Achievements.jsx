@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Trophy, Award, ExternalLink, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import SectionHeader from '@/components/common/SectionHeader';
+import SectionAtmosphere from '@/components/common/SectionAtmosphere';
 import styles from './Achievements.module.scss';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -64,7 +65,8 @@ export default function Achievements() {
 
   return (
     <section id="achievements" ref={sectionRef} className={styles.section}>
-      <div className="container">
+      <SectionAtmosphere variant="right" />
+      <div className={`container ${styles.innerContainer}`}>
         <SectionHeader
           eyebrow="05 / Achievements & Certifications"
           title="Recognized for multi-agent AI engineering and continuous learning."

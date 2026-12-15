@@ -20,8 +20,11 @@ export default function SectionHeader({ eyebrow, title, subtitle, align = 'left'
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
+      const foregroundItems = Array.from(el.children).filter(
+        (child) => !child.hasAttribute('data-bg-word')
+      );
       gsap.fromTo(
-        el.children,
+        foregroundItems,
         { opacity: 0, y: 26 },
         {
           opacity: 1,
@@ -46,6 +49,9 @@ export default function SectionHeader({ eyebrow, title, subtitle, align = 'left'
       ref={wrapRef}
       className={`${styles.header} ${align === 'center' ? styles.centered : ''}`}
     >
+      <span className={styles.bgWord} data-bg-word="true" aria-hidden="true">
+        EKALABYA
+      </span>
       {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
       <h2 className={styles.title}>{title}</h2>
       {subtitle && <p className={styles.subtitle}>{subtitle}</p>}

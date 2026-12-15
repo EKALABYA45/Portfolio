@@ -3,9 +3,18 @@
 
 .section {
   position: relative;
-  padding-block: clamp(5rem, 10vw, 8.5rem);
-  background: linear-gradient(180deg, $bg-primary 0%, $bg-surface 55%, $bg-primary 100%);
-  border-top: 1px solid $border-subtle;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  background: linear-gradient(
+    180deg,
+    $bg-primary 0%,
+    rgba(20, 20, 27, 0.74) 55%,
+    $bg-primary 100%
+  );
+}
+
+.innerContainer {
+  position: relative;
+  z-index: 1;
 }
 
 .spotlightStack {

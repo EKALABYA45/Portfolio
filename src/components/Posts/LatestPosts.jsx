@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, ArrowUpRight, Newspaper } from 'lucide-react';
 import SectionHeader from '@/components/common/SectionHeader';
+import SectionAtmosphere from '@/components/common/SectionAtmosphere';
 import PostCard from './PostCard';
 import styles from './LatestPosts.module.scss';
 
@@ -97,7 +98,8 @@ export default function LatestPosts({ posts = [], error = null }) {
 
   return (
     <section id="posts" className={styles.section}>
-      <div className="container">
+      <SectionAtmosphere variant="right" />
+      <div className={`container ${styles.innerContainer}`}>
         <div className={styles.topRow}>
           <SectionHeader
             eyebrow="03B / Latest Posts"

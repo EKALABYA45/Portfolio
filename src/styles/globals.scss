@@ -30,6 +30,27 @@ body {
   overflow-x: clip;
 }
 
+html.em-spider-cursor {
+  cursor: none;
+
+  a,
+  button,
+  [role='button'],
+  [data-cursor='interactive'] {
+    cursor: none !important;
+  }
+
+  input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not([type='radio']),
+  textarea,
+  [contenteditable='true'] {
+    cursor: text !important;
+  }
+
+  select {
+    cursor: pointer !important;
+  }
+}
+
 ::selection {
   background: rgba($accent-teal, 0.25);
   color: $text-primary;

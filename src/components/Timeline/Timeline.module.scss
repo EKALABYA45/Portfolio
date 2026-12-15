@@ -3,9 +3,18 @@
 
 .timelineSection {
   position: relative;
-  padding-block: clamp(5rem, 10vw, 8.5rem);
-  background: $bg-primary;
-  border-top: 1px solid $border-subtle;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  background: linear-gradient(
+    180deg,
+    $bg-primary 0%,
+    rgba(20, 20, 27, 0.66) 50%,
+    $bg-primary 100%
+  );
+}
+
+.innerContainer {
+  position: relative;
+  z-index: 1;
 }
 
 .columns {
@@ -70,8 +79,23 @@
 }
 
 .trackProgress {
-  background: linear-gradient(180deg, $accent-teal 0%, $accent-purple 100%);
+  background: linear-gradient(180deg, $accent-teal 0%, rgba(226, 232, 240, 0.85) 55%, $accent-purple 100%);
+  box-shadow: 0 0 12px rgba($accent-teal, 0.45);
   transform-origin: top center;
+}
+
+.silkTipBead {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: #e2e8f0;
+  box-shadow:
+    0 0 10px rgba($accent-teal, 0.9),
+    0 0 18px rgba($accent-purple, 0.75);
 }
 
 .entries {

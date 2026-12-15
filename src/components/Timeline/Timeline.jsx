@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Briefcase, GraduationCap, Calendar } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
 import SectionHeader from '@/components/common/SectionHeader';
+import SectionAtmosphere from '@/components/common/SectionAtmosphere';
 import styles from './Timeline.module.scss';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -65,7 +66,8 @@ export default function Timeline() {
 
   return (
     <section id="timeline" ref={sectionRef} className={styles.timelineSection}>
-      <div className="container">
+      <SectionAtmosphere variant="left" />
+      <div className={`container ${styles.innerContainer}`}>
         <SectionHeader
           eyebrow="04 / Experience & Education"
           title="Practical cloud exposure backed by strong academic fundamentals."
@@ -83,7 +85,9 @@ export default function Timeline() {
 
             <div className={styles.trackWrap}>
               <div className={styles.trackBg} aria-hidden="true" />
-              <div ref={progressRef} className={styles.trackProgress} aria-hidden="true" />
+              <div ref={progressRef} className={styles.trackProgress} aria-hidden="true">
+                <span className={styles.silkTipBead} />
+              </div>
 
               <div className={styles.entries}>
                 {portfolioData.experience.map((exp) => {

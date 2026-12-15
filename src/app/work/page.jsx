@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import Navbar from '@/components/Navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
+import PublicAtmosphere from '@/components/common/PublicAtmosphere';
 import ProjectCard from '@/components/Projects/ProjectCard';
 import { portfolioData } from '@/data/portfolio';
 import { getPublicProjects } from '@/lib/projectsRepository';
@@ -25,6 +26,7 @@ export default async function WorkPage() {
   return (
     <>
       <Navbar />
+      <PublicAtmosphere />
       <main id="main-content" className={styles.page}>
         <div className="container">
           <Link href="/" className={styles.backLink}>
