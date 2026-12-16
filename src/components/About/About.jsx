@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { portfolioData } from '@/data/portfolio';
+import { DEFAULT_ABOUT_JOURNEY } from '@/lib/settingsDefaults';
 import SectionHeader from '@/components/common/SectionHeader';
 import SectionAtmosphere from '@/components/common/SectionAtmosphere';
 import styles from './About.module.scss';
@@ -25,9 +26,7 @@ const INTEREST_ICONS = [Code2, Cloud, Cpu];
 
 export default function About({ hasAboutPhoto = false, settings = null }) {
   const aboutSummary = settings?.aboutSummary || portfolioData.summary;
-  const aboutJourney =
-    settings?.aboutJourney ||
-    'Starting with strong computer science foundations during my BCA at GIET University (9.22 CGPA), I progressed into serverless Python and AWS development during my Industry Exposure Program at Hebbale Academy, won the Agentic AI Hackathon 2025 with a multi-agent automation system, and am now pursuing my MCA at IGIT Sarang.';
+  const aboutJourney = settings?.aboutJourney || DEFAULT_ABOUT_JOURNEY;
   const isAvailable =
     typeof settings?.availableForFreelance === 'boolean'
       ? settings.availableForFreelance
@@ -219,7 +218,7 @@ export default function About({ hasAboutPhoto = false, settings = null }) {
                 <span className={styles.eduInst}>IGIT, Sarang</span>
               </div>
               <div className={styles.eduItem}>
-                <span className={styles.eduDegree}>BCA — 9.22 CGPA</span>
+                <span className={styles.eduDegree}>Bachelor of Computer Applications (BCA)</span>
                 <span className={styles.eduInst}>GIET University (2023–2026)</span>
               </div>
             </div>

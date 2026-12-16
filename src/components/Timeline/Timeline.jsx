@@ -150,7 +150,6 @@ export default function Timeline() {
                           <Calendar size={13} aria-hidden="true" />
                           <span>{edu.period}</span>
                         </span>
-                        <span className={styles.scoreBadge}>{edu.score}</span>
                       </div>
                       <h4 className={styles.entryTitle}>{edu.degree}</h4>
                       <p className={styles.institution}>{edu.institution}</p>

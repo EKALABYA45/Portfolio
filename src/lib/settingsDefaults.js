@@ -2,7 +2,7 @@ import { portfolioData } from '../data/portfolio.js';
 import { isValidOptionalHttpUrl } from './projectsValidation.js';
 
 export const DEFAULT_ABOUT_JOURNEY =
-  'Starting with strong computer science foundations during my BCA at GIET University (9.22 CGPA), I progressed into serverless Python and AWS development during my Industry Exposure Program at Hebbale Academy, won the Agentic AI Hackathon 2025 with a multi-agent automation system, and am now pursuing my MCA at IGIT Sarang.';
+  'Starting with strong computer science foundations during my BCA at GIET University (2023–2026), I progressed into serverless Python and AWS development during my Industry Exposure Program at Hebbale Academy, won the Agentic AI Hackathon 2025 with a multi-agent automation system, and am now pursuing my MCA at IGIT Sarang.';
 
 export function getDefaultSiteSettings() {
   return {

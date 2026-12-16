@@ -39,7 +39,7 @@ export const portfolioData = {
   ],
 
   summary:
-    'MCA student at IGIT Sarang with practical experience in full-stack web development, cloud computing and application development. BCA from GIET University with 9.22 CGPA. Experienced in responsive web apps, REST APIs, serverless applications and database-driven systems. Winner of the Agentic AI Hackathon 2025.',
+    'MCA student at IGIT Sarang with practical experience in full-stack web development, cloud computing and application development. BCA from GIET University (2023–2026). Experienced in responsive web apps, REST APIs, serverless applications and database-driven systems. Winner of the Agentic AI Hackathon 2025.',
 
   aboutInterests: [
     'Full-Stack Web Architecture',
@@ -52,25 +52,21 @@ export const portfolioData = {
       degree: 'Master of Computer Applications (MCA)',
       institution: 'Indira Gandhi Institute of Technology (IGIT), Sarang',
       period: 'Currently pursuing',
-      score: 'Ongoing',
     },
     {
       degree: 'Bachelor of Computer Applications (BCA)',
       institution: 'GIET University',
       period: '2023 – 2026',
-      score: '9.22 CGPA',
     },
     {
       degree: 'Class XII (Higher Secondary)',
       institution: 'CHSE Odisha',
       period: '2023',
-      score: '79%',
     },
     {
       degree: 'Class X (Secondary)',
       institution: 'BSE Odisha',
       period: '2021',
-      score: '82%',
     },
   ],
 
